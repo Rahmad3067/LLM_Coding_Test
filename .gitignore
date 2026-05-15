@@ -1,0 +1,44 @@
+# --- Python -----------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.so
+
+# --- Virtual envs / build artefacts (excluded from gitingest.txt) ----------
+.venv/
+venv/
+env/
+.uv/
+dist/
+build/
+
+# --- IDE --------------------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# --- Local secrets ----------------------------------------------------------
+.env
+.env.local
+*.pem
+
+# --- Local LLM tooling (must not land in gitingest.txt) --------------------
+.ollama/
+ollama-pkg/
+*.gguf
+*.tar.zst
+
+# --- Logs ------------------------------------------------------------------
+*.log
+
+# --- Generated outputs (the deliverable is regenerated each run) -----------
+# We keep this committed for the submission, but reviewers running locally
+# should not see stale runs — uncomment the next line if regenerating:
+# output.json
+output_*.json

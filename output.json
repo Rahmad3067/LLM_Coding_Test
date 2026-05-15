@@ -1,0 +1,4694 @@
+{
+  "analysis_period": {
+    "start": "2023-10-01T12:00:00Z",
+    "end": "2023-10-11T21:30:00Z",
+    "records": 500
+  },
+  "summary_statistics": {
+    "cpu_usage": {
+      "mean": 60.668,
+      "p95": 94.95,
+      "max": 99.0,
+      "min": 52.0
+    },
+    "memory_usage": {
+      "mean": 67.628,
+      "p95": 88.95,
+      "max": 92.0,
+      "min": 62.0
+    },
+    "latency_ms": {
+      "mean": 156.018,
+      "p95": 344.95,
+      "max": 384.0,
+      "min": 113.0
+    },
+    "disk_usage": {
+      "mean": 63.906,
+      "p95": 91.0,
+      "max": 97.0,
+      "min": 57.0
+    },
+    "network_in_kbps": {
+      "mean": 1361.508,
+      "p95": 2601.45,
+      "max": 2854.0,
+      "min": 1080.0
+    },
+    "network_out_kbps": {
+      "mean": 1219.774,
+      "p95": 2133.95,
+      "max": 2301.0,
+      "min": 991.0
+    },
+    "io_wait": {
+      "mean": 4.01,
+      "p95": 12.0,
+      "max": 14.0,
+      "min": 2.0
+    },
+    "thread_count": {
+      "mean": 151.504,
+      "p95": 161.0,
+      "max": 189.0,
+      "min": 143.0
+    },
+    "active_connections": {
+      "mean": 58.862,
+      "p95": 129.0,
+      "max": 136.0,
+      "min": 48.0
+    },
+    "error_rate": {
+      "mean": 0.0316,
+      "p95": 0.12,
+      "max": 0.13,
+      "min": 0.02
+    },
+    "temperature_celsius": {
+      "mean": 63.002,
+      "p95": 85.0,
+      "max": 89.0,
+      "min": 57.0
+    },
+    "power_consumption_watts": {
+      "mean": 263.982,
+      "p95": 371.9,
+      "max": 388.0,
+      "min": 238.0
+    }
+  },
+  "service_availability": {
+    "database": {
+      "online_pct": 88.2,
+      "degraded_minutes": 0,
+      "offline_minutes": 1770
+    },
+    "api_gateway": {
+      "online_pct": 86.6,
+      "degraded_minutes": 2010,
+      "offline_minutes": 0
+    },
+    "cache": {
+      "online_pct": 93.2,
+      "degraded_minutes": 1020,
+      "offline_minutes": 0
+    }
+  },
+  "incidents": [
+    {
+      "id": "INC-065",
+      "incident_class": "overload_spike",
+      "severity": "critical",
+      "start": "2023-10-07T15:00:00Z",
+      "end": "2023-10-07T18:30:00Z",
+      "duration_minutes": 240,
+      "slot_count": 8,
+      "triggered_rules": [
+        "api_degraded",
+        "cache_degraded",
+        "cpu_high",
+        "mem_high",
+        "latency_high",
+        "disk_high",
+        "iowait_high",
+        "error_high",
+        "temp_high",
+        "power_high",
+        "conn_high",
+        "db_offline"
+      ],
+      "evidence": {
+        "cpu_usage_max": 94.0,
+        "memory_usage_max": 91.0,
+        "latency_ms_max": 319.0,
+        "disk_usage_max": 89.0,
+        "io_wait_max": 13.0,
+        "error_rate_max": 0.13,
+        "temperature_celsius_max": 84.0,
+        "power_consumption_watts_max": 372.0,
+        "active_connections_max": 130.0
+      },
+      "probable_cause": "Saturation simultanée CPU, mémoire et latence due à un pic de charge supérieur aux capacités du nœud applicatif",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Ajouter une instance supplémentaire au cluster applicatif",
+          "rationale": "La saturation simultanée CPU, mémoire et latence indique un pic de charge supérieur aux capacités du nœud applicatif. Ajout d'une instance supplémentaire permettra de répartir la charge entre plusieurs instances.",
+          "expected_impact": "Réduction de la saturation CPU, mémoire et latence"
+        },
+        {
+          "priority": "P1",
+          "action": "Configurer l'autoscaling du cluster applicatif en fonction de la charge",
+          "rationale": "L'ajout d'une instance supplémentaire ne suffira pas à résoudre tous les problèmes de saturation. L'autoscaling permettra de réagir automatiquement aux pic de charges en ajoutant ou en retirant des instances.",
+          "expected_impact": "Réduction de la saturation CPU, mémoire et latence lorsque les pic de charges sont détectés"
+        },
+        {
+          "priority": "P2",
+          "action": "Optimiser le code applicatif pour réduire la consommation de ressources",
+          "rationale": "La saturation simultanée CPU, mémoire et latence peut être due à des problèmes de performances dans le code applicatif. Optimisation du code permettra de réduire la consommation de ressources.",
+          "expected_impact": "Réduction de la consommation de ressources CPU, mémoire et latence"
+        },
+        {
+          "priority": "P3",
+          "action": "Ajouter un cache en mémoire pour les requêtes récurrentes",
+          "rationale": "La saturation simultanée CPU, mémoire et latence peut être due à des requêtes récurrentes qui ne peuvent pas être traitées rapidement. Ajout d'un cache en mémoire permettra de réduire la latence pour les requêtes récurrentes.",
+          "expected_impact": "Réduction de la latence pour les requêtes récurrentes"
+        }
+      ]
+    },
+    {
+      "id": "INC-101",
+      "incident_class": "overload_spike",
+      "severity": "critical",
+      "start": "2023-10-11T06:30:00Z",
+      "end": "2023-10-11T07:00:00Z",
+      "duration_minutes": 60,
+      "slot_count": 2,
+      "triggered_rules": [
+        "db_offline",
+        "cpu_high",
+        "mem_high",
+        "latency_high",
+        "disk_high",
+        "iowait_high",
+        "error_high",
+        "temp_high",
+        "power_high",
+        "conn_high",
+        "api_degraded"
+      ],
+      "evidence": {
+        "cpu_usage_max": 91.0,
+        "memory_usage_max": 84.0,
+        "latency_ms_max": 324.0,
+        "disk_usage_max": 89.0,
+        "io_wait_max": 11.0,
+        "error_rate_max": 0.12,
+        "temperature_celsius_max": 87.0,
+        "power_consumption_watts_max": 379.0,
+        "active_connections_max": 134.0
+      },
+      "probable_cause": "Saturation simultanée de plusieurs ressources (CPU, mémoire, latence, disque, température), signature d'un nœud applicatif sous-dimensionné face à un pic de charge ; cascade de retries amplifiant la pression CPU.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Activer l'autoscaling horizontal sur le tier applicatif (HPA seuil CPU 70%, mémoire 75%)",
+          "rationale": "Toutes les métriques saturent simultanément, signature d'un plafond mono-nœud",
+          "expected_impact": "Éliminer >90% des pics de surcharge similaires"
+        },
+        {
+          "priority": "P2",
+          "action": "Investiguer le throttling thermique (température au-dessus de 80°C observée)",
+          "rationale": "Au-delà de 80°C la fréquence CPU est silencieusement réduite, aggravant la latence",
+          "expected_impact": "Stabiliser la latence p95"
+        }
+      ]
+    },
+    {
+      "id": "INC-094",
+      "incident_class": "overload_spike",
+      "severity": "critical",
+      "start": "2023-10-10T16:00:00Z",
+      "end": "2023-10-10T16:30:00Z",
+      "duration_minutes": 60,
+      "slot_count": 2,
+      "triggered_rules": [
+        "cpu_high",
+        "mem_high",
+        "latency_high",
+        "disk_high",
+        "iowait_high",
+        "error_high",
+        "temp_high",
+        "power_high",
+        "conn_high",
+        "api_degraded",
+        "db_offline"
+      ],
+      "evidence": {
+        "cpu_usage_max": 90.0,
+        "memory_usage_max": 84.0,
+        "latency_ms_max": 335.0,
+        "disk_usage_max": 94.0,
+        "io_wait_max": 11.0,
+        "error_rate_max": 0.11,
+        "temperature_celsius_max": 86.0,
+        "power_consumption_watts_max": 372.0,
+        "active_connections_max": 129.0
+      },
+      "probable_cause": "Saturation simultanée de plusieurs ressources (CPU, mémoire, latence, disque, température), signature d'un nœud applicatif sous-dimensionné face à un pic de charge ; cascade de retries amplifiant la pression CPU.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Activer l'autoscaling horizontal sur le tier applicatif (HPA seuil CPU 70%, mémoire 75%)",
+          "rationale": "Toutes les métriques saturent simultanément, signature d'un plafond mono-nœud",
+          "expected_impact": "Éliminer >90% des pics de surcharge similaires"
+        },
+        {
+          "priority": "P2",
+          "action": "Investiguer le throttling thermique (température au-dessus de 80°C observée)",
+          "rationale": "Au-delà de 80°C la fréquence CPU est silencieusement réduite, aggravant la latence",
+          "expected_impact": "Stabiliser la latence p95"
+        }
+      ]
+    },
+    {
+      "id": "INC-086",
+      "incident_class": "overload_spike",
+      "severity": "critical",
+      "start": "2023-10-09T19:30:00Z",
+      "end": "2023-10-09T20:00:00Z",
+      "duration_minutes": 60,
+      "slot_count": 2,
+      "triggered_rules": [
+        "db_offline",
+        "cpu_high",
+        "mem_high",
+        "latency_high",
+        "disk_high",
+        "iowait_high",
+        "error_high",
+        "temp_high",
+        "power_high",
+        "conn_high",
+        "latency_zscore",
+        "api_degraded"
+      ],
+      "evidence": {
+        "cpu_usage_max": 95.0,
+        "memory_usage_max": 91.0,
+        "latency_ms_max": 363.0,
+        "disk_usage_max": 96.0,
+        "io_wait_max": 13.0,
+        "error_rate_max": 0.11,
+        "temperature_celsius_max": 83.0,
+        "power_consumption_watts_max": 372.0,
+        "active_connections_max": 124.0
+      },
+      "probable_cause": "Saturation simultanée de plusieurs ressources (CPU, mémoire, latence, disque, température), signature d'un nœud applicatif sous-dimensionné face à un pic de charge ; cascade de retries amplifiant la pression CPU.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Activer l'autoscaling horizontal sur le tier applicatif (HPA seuil CPU 70%, mémoire 75%)",
+          "rationale": "Toutes les métriques saturent simultanément, signature d'un plafond mono-nœud",
+          "expected_impact": "Éliminer >90% des pics de surcharge similaires"
+        },
+        {
+          "priority": "P2",
+          "action": "Investiguer le throttling thermique (température au-dessus de 80°C observée)",
+          "rationale": "Au-delà de 80°C la fréquence CPU est silencieusement réduite, aggravant la latence",
+          "expected_impact": "Stabiliser la latence p95"
+        }
+      ]
+    },
+    {
+      "id": "INC-079",
+      "incident_class": "overload_spike",
+      "severity": "critical",
+      "start": "2023-10-09T05:00:00Z",
+      "end": "2023-10-09T05:30:00Z",
+      "duration_minutes": 60,
+      "slot_count": 2,
+      "triggered_rules": [
+        "cpu_high",
+        "mem_high",
+        "latency_high",
+        "disk_high",
+        "iowait_high",
+        "error_high",
+        "temp_high",
+        "power_high",
+        "conn_high",
+        "latency_zscore",
+        "api_degraded",
+        "db_offline"
+      ],
+      "evidence": {
+        "cpu_usage_max": 93.0,
+        "memory_usage_max": 89.0,
+        "latency_ms_max": 361.0,
+        "disk_usage_max": 91.0,
+        "io_wait_max": 12.0,
+        "error_rate_max": 0.11,
+        "temperature_celsius_max": 81.0,
+        "power_consumption_watts_max": 369.0,
+        "active_connections_max": 130.0
+      },
+      "probable_cause": "Saturation simultanée de plusieurs ressources (CPU, mémoire, latence, disque, température), signature d'un nœud applicatif sous-dimensionné face à un pic de charge ; cascade de retries amplifiant la pression CPU.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Activer l'autoscaling horizontal sur le tier applicatif (HPA seuil CPU 70%, mémoire 75%)",
+          "rationale": "Toutes les métriques saturent simultanément, signature d'un plafond mono-nœud",
+          "expected_impact": "Éliminer >90% des pics de surcharge similaires"
+        },
+        {
+          "priority": "P2",
+          "action": "Investiguer le throttling thermique (température au-dessus de 80°C observée)",
+          "rationale": "Au-delà de 80°C la fréquence CPU est silencieusement réduite, aggravant la latence",
+          "expected_impact": "Stabiliser la latence p95"
+        }
+      ]
+    },
+    {
+      "id": "INC-071",
+      "incident_class": "overload_spike",
+      "severity": "critical",
+      "start": "2023-10-08T08:30:00Z",
+      "end": "2023-10-08T09:00:00Z",
+      "duration_minutes": 60,
+      "slot_count": 2,
+      "triggered_rules": [
+        "db_offline",
+        "cpu_high",
+        "mem_high",
+        "latency_high",
+        "disk_high",
+        "iowait_high",
+        "error_high",
+        "temp_high",
+        "power_high",
+        "conn_high",
+        "api_degraded"
+      ],
+      "evidence": {
+        "cpu_usage_max": 92.0,
+        "memory_usage_max": 90.0,
+        "latency_ms_max": 345.0,
+        "disk_usage_max": 89.0,
+        "io_wait_max": 11.0,
+        "error_rate_max": 0.13,
+        "temperature_celsius_max": 85.0,
+        "power_consumption_watts_max": 361.0,
+        "active_connections_max": 129.0
+      },
+      "probable_cause": "Saturation simultanée CPU, mémoire et latence due à un pic de charge supérieur aux capacités du nœud applicatif (overload_spike)",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Ajouter une instance supplémentaire pour le nœud applicatif en question",
+          "rationale": "La saturation simultanée CPU, mémoire et latence indique un pic de charge supérieur aux capacités du nœud applicatif. Ajout d'une instance supplémentaire permettra de répartir la charge et de réduire les taux de saturation.",
+          "expected_impact": "Réduction des taux de saturation CPU, mémoire et latence"
+        },
+        {
+          "priority": "P1",
+          "action": "Configurer l'autoscaling pour le nœud applicatif en question",
+          "rationale": "L'autoscaling permettra à la plateforme de réagir automatiquement aux pic de charge supérieurs aux capacités du nœud applicatif. Cela évitera ainsi les saturations simultanées.",
+          "expected_impact": "Réduction des risques de saturation simultanée CPU, mémoire et latence"
+        },
+        {
+          "priority": "P2",
+          "action": "Optimiser le code pour réduire la consommation de ressources",
+          "rationale": "La consommation excessive de ressources peut être due à des problèmes de code. L'optimisation du code permettra de réduire la consommation de ressources et donc les taux de saturation.",
+          "expected_impact": "Réduction de la consommation de ressources"
+        },
+        {
+          "priority": "P3",
+          "action": "Ajouter un cache pour améliorer les performances",
+          "rationale": "Le cache permettra d'améliorer les performances en réduisant le temps de latence. Cela peut également aider à réduire la consommation de ressources.",
+          "expected_impact": "Amélioration des performances et réduction de la consommation de ressources"
+        }
+      ]
+    },
+    {
+      "id": "INC-057",
+      "incident_class": "overload_spike",
+      "severity": "critical",
+      "start": "2023-10-06T21:30:00Z",
+      "end": "2023-10-06T22:00:00Z",
+      "duration_minutes": 60,
+      "slot_count": 2,
+      "triggered_rules": [
+        "db_offline",
+        "cpu_high",
+        "mem_high",
+        "latency_high",
+        "disk_high",
+        "iowait_high",
+        "error_high",
+        "temp_high",
+        "power_high",
+        "conn_high",
+        "cpu_zscore",
+        "api_degraded"
+      ],
+      "evidence": {
+        "cpu_usage_max": 98.0,
+        "memory_usage_max": 90.0,
+        "latency_ms_max": 319.0,
+        "disk_usage_max": 90.0,
+        "io_wait_max": 14.0,
+        "error_rate_max": 0.13,
+        "temperature_celsius_max": 84.0,
+        "power_consumption_watts_max": 378.0,
+        "active_connections_max": 127.0
+      },
+      "probable_cause": "Saturation simultanée CPU, mémoire et disque (cpu_usage_max=98.0, memory_usage_max=90.0, disk_usage_max=90.0) dans la fenêtre de l'incident, probablement en raison d'un pic de charge.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Activer l'autoscaling pour les ressources en question",
+          "rationale": "La saturation simultanée de CPU, mémoire et disque indique un pic de charge supérieur à la capacité actuelle des ressources. L'activation de l'autoscaling permettra d'ajuster automatiquement la capacité en fonction de la demande.",
+          "expected_impact": "Réduction de la saturation simultanée de CPU, mémoire et disque lors des pics de charge"
+        },
+        {
+          "priority": "P1",
+          "action": "Optimiser les requêtes SQL pour réduire la consommation de ressources",
+          "rationale": "Les valeurs observées montrent une hausse importante de la latence, ce qui peut être lié à des requêtes SQL inefficaces. L'optimisation des requêtes SQL permettra de réduire la consommation de ressources et d'améliorer la performance.",
+          "expected_impact": "Réduction de la latence et de la consommation de ressources lors des pics de charge"
+        },
+        {
+          "priority": "P2",
+          "action": "Ajouter un cache pour les données les plus fréquemment consultées",
+          "rationale": "Les valeurs observées montrent une hausse importante de la consommation de disque, ce qui peut être lié à des accès répétés aux mêmes données. L'ajout d'un cache permettra de réduire les accès au disque et d'améliorer la performance.",
+          "expected_impact": "Réduction de la consommation de disque lors des pics de charge"
+        },
+        {
+          "priority": "P3",
+          "action": "Installer un monitoring pour les métriques de performance et d'erreurs",
+          "rationale": "Les données fournies montrent une hausse importante de l'erreur_rate, ce qui peut être lié à des problèmes de performances ou de sécurité. L'installation d'un monitoring permettra de détecter rapidement les incidents et de réagir en conséquence.",
+          "expected_impact": "Détection rapide des incidents et amélioration de la performance"
+        }
+      ]
+    },
+    {
+      "id": "INC-050",
+      "incident_class": "overload_spike",
+      "severity": "critical",
+      "start": "2023-10-06T07:00:00Z",
+      "end": "2023-10-06T07:30:00Z",
+      "duration_minutes": 60,
+      "slot_count": 2,
+      "triggered_rules": [
+        "cpu_high",
+        "mem_high",
+        "latency_high",
+        "disk_high",
+        "error_high",
+        "temp_high",
+        "power_high",
+        "conn_high",
+        "api_degraded",
+        "db_offline"
+      ],
+      "evidence": {
+        "cpu_usage_max": 95.0,
+        "memory_usage_max": 92.0,
+        "latency_ms_max": 344.0,
+        "disk_usage_max": 95.0,
+        "io_wait_max": 10.0,
+        "error_rate_max": 0.13,
+        "temperature_celsius_max": 89.0,
+        "power_consumption_watts_max": 352.0,
+        "active_connections_max": 124.0
+      },
+      "probable_cause": "Saturation simultanée CPU, mémoire et disque (cpu_high, mem_high, disk_high) indiquant un nœud applicatif sous-dimensionné face à une charge élevée.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Ajouter des ressources CPU et mémoire à l'instance applicative en question.",
+          "rationale": "La saturation simultanée de la CPU, de la mémoire et du disque indique un nœud applicatif sous-dimensionné. Ajout de ressources permettra de réduire les taux d'utilisation élevés observés.",
+          "expected_impact": "Réduction des taux d'utilisation de la CPU, de la mémoire et du disque."
+        },
+        {
+          "priority": "P1",
+          "action": "Configurer l'autoscaling pour l'instance applicative en question.",
+          "rationale": "L'autoscaling permettra à l'instance de s'adapter automatiquement aux charges élevées et de réduire les taux d'utilisation observés.",
+          "expected_impact": "Réduction des taux d'utilisation de la CPU, de la mémoire et du disque lors de charges élevées."
+        },
+        {
+          "priority": "P2",
+          "action": "Optimiser les applications pour réduire leur consommation de ressources.",
+          "rationale": "L'optimisation des applications peut permettre de réduire la charge sur l'infrastructure et de réduire les taux d'utilisation observés.",
+          "expected_impact": "Réduction de la consommation de ressources par les applications."
+        },
+        {
+          "priority": "P3",
+          "action": "Mettre en place un cache pour améliorer les performances.",
+          "rationale": "Le cache peut permettre d'améliorer les performances des applications et de réduire la charge sur l'infrastructure.",
+          "expected_impact": "Amélioration des performances des applications."
+        }
+      ]
+    },
+    {
+      "id": "INC-042",
+      "incident_class": "overload_spike",
+      "severity": "critical",
+      "start": "2023-10-05T10:30:00Z",
+      "end": "2023-10-05T11:00:00Z",
+      "duration_minutes": 60,
+      "slot_count": 2,
+      "triggered_rules": [
+        "db_offline",
+        "cpu_high",
+        "mem_high",
+        "latency_high",
+        "disk_high",
+        "error_high",
+        "temp_high",
+        "power_high",
+        "conn_high",
+        "api_degraded"
+      ],
+      "evidence": {
+        "cpu_usage_max": 94.0,
+        "memory_usage_max": 89.0,
+        "latency_ms_max": 345.0,
+        "disk_usage_max": 96.0,
+        "io_wait_max": 10.0,
+        "error_rate_max": 0.11,
+        "temperature_celsius_max": 82.0,
+        "power_consumption_watts_max": 381.0,
+        "active_connections_max": 134.0
+      },
+      "probable_cause": "Saturation simultanée CPU, mémoire et latence due à un pic de charge supérieur aux capacités du nœud applicatif (overload_spike)",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Ajouter une instance supplémentaire pour le nœud applicatif en question",
+          "rationale": "La saturation simultanée CPU, mémoire et latence indique un pic de charge supérieur aux capacités du nœud applicatif. Ajout d'une instance supplémentaire permettra de répartir la charge et de réduire les temps de latence.",
+          "expected_impact": "Réduction des taux de saturation CPU, mémoire et latence"
+        },
+        {
+          "priority": "P1",
+          "action": "Configurer l'autoscaling pour le nœud applicatif en question",
+          "rationale": "L'autoscaling permettra de répondre automatiquement à des pics de charge supérieurs aux capacités du nœud applicatif. Cela évitera les saturations simultanées et les incidents de performance.",
+          "expected_impact": "Réduction des taux de saturation CPU, mémoire et latence lorsque le pic de charge est supérieur aux capacités du nœud applicatif"
+        },
+        {
+          "priority": "P2",
+          "action": "Optimiser les requêtes SQL pour réduire la consommation de ressources",
+          "rationale": "Les valeurs observées indiquent une consommation élevée de ressources, notamment CPU et mémoire. Optimisation des requêtes SQL peut permettre de réduire cette consommation.",
+          "expected_impact": "Réduction de la consommation de ressources CPU et mémoire"
+        },
+        {
+          "priority": "P3",
+          "action": "Configurer un cache pour les données fréquemment consultées",
+          "rationale": "Le cache permettra de réduire le temps de latence en évitant les requêtes à la base de données. Cela peut également réduire la consommation de ressources.",
+          "expected_impact": "Réduction du temps de latence et de la consommation de ressources"
+        }
+      ]
+    },
+    {
+      "id": "INC-035",
+      "incident_class": "overload_spike",
+      "severity": "critical",
+      "start": "2023-10-04T20:00:00Z",
+      "end": "2023-10-04T20:30:00Z",
+      "duration_minutes": 60,
+      "slot_count": 2,
+      "triggered_rules": [
+        "cpu_high",
+        "mem_high",
+        "latency_high",
+        "disk_high",
+        "error_high",
+        "temp_high",
+        "power_high",
+        "conn_high",
+        "latency_zscore",
+        "api_degraded",
+        "db_offline"
+      ],
+      "evidence": {
+        "cpu_usage_max": 93.0,
+        "memory_usage_max": 84.0,
+        "latency_ms_max": 377.0,
+        "disk_usage_max": 91.0,
+        "io_wait_max": 10.0,
+        "error_rate_max": 0.13,
+        "temperature_celsius_max": 81.0,
+        "power_consumption_watts_max": 374.0,
+        "active_connections_max": 125.0
+      },
+      "probable_cause": "Saturation simultanée CPU, mémoire et latence due à un pic de charge supérieur au niveau de capacité du nœud applicatif",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Ajouter une instance supplémentaire pour le nœud applicatif en question",
+          "rationale": "La saturation simultanée CPU, mémoire et latence indique un pic de charge supérieur au niveau de capacité du nœud applicatif. Ajout d'une instance supplémentaire permettra de réduire la charge sur chaque instance et d'améliorer les performances.",
+          "expected_impact": "Réduction de la saturation simultanée CPU, mémoire et latence"
+        },
+        {
+          "priority": "P1",
+          "action": "Configurer l'autoscaling pour le nœud applicatif en question",
+          "rationale": "L'autoscaling permettra à la plateforme de réagir automatiquement aux pic de charge supérieurs au niveau de capacité du nœud applicatif. Cela évitera ainsi les saturations simultanées.",
+          "expected_impact": "Réduction des risques de saturation simultanée CPU, mémoire et latence"
+        },
+        {
+          "priority": "P2",
+          "action": "Optimiser le code pour réduire la consommation de ressources",
+          "rationale": "La consommation excessive de ressources peut être due à des problèmes de performances dans le code. L'optimisation du code permettra de réduire la charge sur chaque instance et d'améliorer les performances.",
+          "expected_impact": "Réduction de la consommation de ressources"
+        },
+        {
+          "priority": "P3",
+          "action": "Ajouter un cache pour améliorer les performances",
+          "rationale": "Le cache permettra d'améliorer les performances en réduisant le temps d'accès aux données. Cela peut être utile pour réduire la saturation de latence.",
+          "expected_impact": "Amélioration des performances et réduction de la saturation de latence"
+        }
+      ]
+    },
+    {
+      "id": "INC-026",
+      "incident_class": "overload_spike",
+      "severity": "critical",
+      "start": "2023-10-03T23:30:00Z",
+      "end": "2023-10-04T00:00:00Z",
+      "duration_minutes": 60,
+      "slot_count": 2,
+      "triggered_rules": [
+        "db_offline",
+        "cpu_high",
+        "mem_high",
+        "latency_high",
+        "disk_high",
+        "iowait_high",
+        "error_high",
+        "temp_high",
+        "power_high",
+        "conn_high",
+        "api_degraded"
+      ],
+      "evidence": {
+        "cpu_usage_max": 93.0,
+        "memory_usage_max": 87.0,
+        "latency_ms_max": 331.0,
+        "disk_usage_max": 91.0,
+        "io_wait_max": 11.0,
+        "error_rate_max": 0.11,
+        "temperature_celsius_max": 89.0,
+        "power_consumption_watts_max": 384.0,
+        "active_connections_max": 136.0
+      },
+      "probable_cause": "Saturation simultanée CPU, mémoire et disque (cpu_usage_max=93.0, memory_usage_max=87.0, disk_usage_max=91.0) indiquant un nœud applicatif sous-dimensionné face à un pic de charge.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Ajouter des instances supplémentaires pour le nœud applicatif sous-dimensionné.",
+          "rationale": "La saturation simultanée CPU, mémoire et disque indique un pic de charge supérieur à la capacité du nœud applicatif. Ajout d'instances supplémentaires permettra de réduire la charge sur chaque instance et de prévenir les incidents futurs.",
+          "expected_impact": "Réduction de la charge sur chaque instance, amélioration de la performance globale."
+        },
+        {
+          "priority": "P1",
+          "action": "Configurer l'autoscaling pour le nœud applicatif.",
+          "rationale": "L'autoscaling permettra à l'infrastructure de réagir automatiquement aux pic de charge en ajoutant ou en retirant des instances selon les besoins. Cela évitera ainsi d'avoir à intervenir manuellement lorsque le pic de charge se produira.",
+          "expected_impact": "Réduction du temps d'intervention humain, amélioration de la performance globale."
+        },
+        {
+          "priority": "P2",
+          "action": "Optimiser les requêtes pour réduire la consommation de ressources.",
+          "rationale": "Les valeurs observées indiquent une consommation élevée de ressources par les requêtes. Optimisation des requêtes permettra de réduire la charge sur chaque instance et de prévenir les incidents futurs.",
+          "expected_impact": "Réduction de la charge sur chaque instance, amélioration de la performance globale."
+        },
+        {
+          "priority": "P3",
+          "action": "Configurer un cache pour réduire le nombre de requêtes effectuées.",
+          "rationale": "Le nombre élevé d'active_connections_max indique que les requêtes sont fréquentes. Configuration d'un cache permettra de réduire le nombre de requêtes effectuées et de prévenir les incidents futurs.",
+          "expected_impact": "Réduction du nombre de requêtes effectuées, amélioration de la performance globale."
+        }
+      ]
+    },
+    {
+      "id": "INC-020",
+      "incident_class": "overload_spike",
+      "severity": "critical",
+      "start": "2023-10-03T09:00:00Z",
+      "end": "2023-10-03T09:30:00Z",
+      "duration_minutes": 60,
+      "slot_count": 2,
+      "triggered_rules": [
+        "cpu_high",
+        "mem_high",
+        "latency_high",
+        "disk_high",
+        "iowait_high",
+        "error_high",
+        "temp_high",
+        "power_high",
+        "conn_high",
+        "latency_zscore",
+        "api_degraded",
+        "db_offline"
+      ],
+      "evidence": {
+        "cpu_usage_max": 93.0,
+        "memory_usage_max": 92.0,
+        "latency_ms_max": 381.0,
+        "disk_usage_max": 92.0,
+        "io_wait_max": 11.0,
+        "error_rate_max": 0.11,
+        "temperature_celsius_max": 88.0,
+        "power_consumption_watts_max": 361.0,
+        "active_connections_max": 129.0
+      },
+      "probable_cause": "Saturation simultanée CPU, mémoire et disque (cpu_high, mem_high, disk_high) indiquant un nœud applicatif sous-dimensionné face à une charge élevée.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Ajouter des instances supplémentaires pour le nœud applicatif sous-dimensionné.",
+          "rationale": "La saturation simultanée CPU, mémoire et disque indique un nœud applicatif sous-dimensionné face à une charge élevée. Ajouter des instances supplémentaires permettra de réduire la charge par instance et d'améliorer les performances.",
+          "expected_impact": "Réduction de la charge par instance, amélioration des performances."
+        },
+        {
+          "priority": "P1",
+          "action": "Configurer l'autoscaling pour le nœud applicatif en fonction de la charge.",
+          "rationale": "L'autoscaling permettra d'ajuster automatiquement le nombre d'instances en fonction de la charge. Cela évitera les surcharges et améliorera les performances.",
+          "expected_impact": "Régulation automatique du nombre d'instances, évitant les surcharges et améliorant les performances."
+        },
+        {
+          "priority": "P2",
+          "action": "Optimiser le code pour réduire la consommation de ressources.",
+          "rationale": "La consommation élevée de ressources peut être due à un code inefficace. L'optimisation du code permettra de réduire la charge par instance et d'améliorer les performances.",
+          "expected_impact": "Réduction de la charge par instance, amélioration des performances."
+        },
+        {
+          "priority": "P3",
+          "action": "Configurer un cache pour réduire les accès disques.",
+          "rationale": "Les accès disques peuvent être une source de surcharge. Le cache permettra de réduire les accès disques et d'améliorer les performances.",
+          "expected_impact": "Réduction des accès disques, amélioration des performances."
+        }
+      ]
+    },
+    {
+      "id": "INC-011",
+      "incident_class": "overload_spike",
+      "severity": "critical",
+      "start": "2023-10-02T12:30:00Z",
+      "end": "2023-10-02T13:00:00Z",
+      "duration_minutes": 60,
+      "slot_count": 2,
+      "triggered_rules": [
+        "db_offline",
+        "cpu_high",
+        "mem_high",
+        "latency_high",
+        "disk_high",
+        "error_high",
+        "temp_high",
+        "power_high",
+        "conn_high",
+        "cpu_zscore",
+        "api_degraded"
+      ],
+      "evidence": {
+        "cpu_usage_max": 99.0,
+        "memory_usage_max": 92.0,
+        "latency_ms_max": 327.0,
+        "disk_usage_max": 92.0,
+        "io_wait_max": 10.0,
+        "error_rate_max": 0.12,
+        "temperature_celsius_max": 87.0,
+        "power_consumption_watts_max": 370.0,
+        "active_connections_max": 136.0
+      },
+      "probable_cause": "Saturation simultanée CPU, mémoire et disque due à une charge élevée (cpu_usage_max=99.0, memory_usage_max=92.0, disk_usage_max=92.0) avec un taux d'erreur élevé (error_rate_max=0.12), consommation de puissance et nombre d'connexions actives également augmentés (power_consumption_watts_max=370.0, active_connections_max=136.0).",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Mettre en place un autoscaling pour les ressources CPU, mémoire et disque",
+          "rationale": "La saturation simultanée de ces ressources indique que la charge est supérieure à la capacité actuelle. L'autoscaling permettra d'ajuster automatiquement la capacité en fonction de la demande.",
+          "expected_impact": "Réduction de la saturation des ressources et amélioration de la performance"
+        },
+        {
+          "priority": "P1",
+          "action": "Mettre en place un monitoring pour les erreurs et le taux d'erreur",
+          "rationale": "Le taux d'erreur élevé indique des problèmes de qualité de service. Un monitoring permettra de détecter rapidement ces problèmes et de les résoudre.",
+          "expected_impact": "Réduction du taux d'erreur et amélioration de la qualité de service"
+        },
+        {
+          "priority": "P2",
+          "action": "Mettre en place un cache pour les données les plus fréquemment utilisées",
+          "rationale": "La saturation des disques indique que les données sont lentes à être récupérées. Un cache permettra de réduire le temps d'accès aux données.",
+          "expected_impact": "Réduction du temps d'accès aux données et amélioration de la performance"
+        },
+        {
+          "priority": "P3",
+          "action": "Mettre en place un monitoring pour la consommation de puissance et le nombre de connexions actives",
+          "rationale": "La consommation de puissance et le nombre de connexions actives ont été augmentés. Un monitoring permettra de détecter rapidement ces problèmes et de les résoudre.",
+          "expected_impact": "Réduction de la consommation de puissance et du nombre de connexions actives"
+        }
+      ]
+    },
+    {
+      "id": "INC-004",
+      "incident_class": "overload_spike",
+      "severity": "critical",
+      "start": "2023-10-01T22:00:00Z",
+      "end": "2023-10-01T22:30:00Z",
+      "duration_minutes": 60,
+      "slot_count": 2,
+      "triggered_rules": [
+        "cpu_high",
+        "mem_high",
+        "latency_high",
+        "disk_high",
+        "iowait_high",
+        "error_high",
+        "temp_high",
+        "power_high",
+        "conn_high",
+        "cpu_zscore",
+        "latency_zscore",
+        "api_degraded",
+        "db_offline"
+      ],
+      "evidence": {
+        "cpu_usage_max": 98.0,
+        "memory_usage_max": 88.0,
+        "latency_ms_max": 368.0,
+        "disk_usage_max": 90.0,
+        "io_wait_max": 14.0,
+        "error_rate_max": 0.11,
+        "temperature_celsius_max": 86.0,
+        "power_consumption_watts_max": 375.0,
+        "active_connections_max": 127.0
+      },
+      "probable_cause": "Saturation simultanée CPU, mémoire et disque (cpu_high, mem_high, disk_high) indiquant un nœud applicatif sous-dimensionné face à un pic de charge.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Ajouter des instances supplémentaires pour le nœud applicatif sous-dimensionné.",
+          "rationale": "La saturation simultanée CPU, mémoire et disque indique un pic de charge supérieur à la capacité du nœud applicatif. Ajout d'instances supplémentaires permettra de répartir la charge et de prévenir les incidents futurs.",
+          "expected_impact": "Réduction de la saturation CPU, mémoire et disque."
+        },
+        {
+          "priority": "P1",
+          "action": "Configurer l'autoscaling pour le nœud applicatif en fonction de la charge.",
+          "rationale": "L'autoscaling permettra à la plateforme de réagir automatiquement aux pic de charges en ajoutant ou en retirant des instances selon les besoins. Cela évitera ainsi le surchargement du nœud applicatif.",
+          "expected_impact": "Réduction de la saturation CPU, mémoire et disque lors des pic de charges."
+        },
+        {
+          "priority": "P2",
+          "action": "Optimiser les applications pour réduire leur consommation de ressources.",
+          "rationale": "L'optimisation des applications peut permettre de réduire la consommation de ressources et ainsi d'éviter le surchargement du nœud applicatif. Cela peut être fait en optimisant les requêtes, en améliorant le code ou en utilisant des techniques de compression.",
+          "expected_impact": "Réduction de la consommation de ressources par les applications."
+        },
+        {
+          "priority": "P3",
+          "action": "Ajouter un cache pour les données fréquemment consultées.",
+          "rationale": "Le cache permettra de réduire le temps d'accès aux données fréquemment consultées, ce qui évitera ainsi le surchargement du nœud applicatif. Cela peut être fait en utilisant un cache en mémoire ou en disque.",
+          "expected_impact": "Réduction du temps d'accès aux données fréquemment consultées."
+        }
+      ]
+    },
+    {
+      "id": "INC-105",
+      "incident_class": "overload_spike",
+      "severity": "critical",
+      "start": "2023-10-11T17:00:00Z",
+      "end": "2023-10-11T17:00:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "cpu_high",
+        "mem_high",
+        "latency_high",
+        "disk_high",
+        "error_high",
+        "temp_high",
+        "power_high",
+        "conn_high",
+        "api_degraded"
+      ],
+      "evidence": {
+        "cpu_usage_max": 95.0,
+        "memory_usage_max": 86.0,
+        "latency_ms_max": 347.0,
+        "disk_usage_max": 94.0,
+        "io_wait_max": 10.0,
+        "error_rate_max": 0.11,
+        "temperature_celsius_max": 83.0,
+        "power_consumption_watts_max": 364.0,
+        "active_connections_max": 134.0
+      },
+      "probable_cause": "Saturation simultanée de plusieurs ressources (CPU, mémoire, latence, disque, température), signature d'un nœud applicatif sous-dimensionné face à un pic de charge ; cascade de retries amplifiant la pression CPU.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Activer l'autoscaling horizontal sur le tier applicatif (HPA seuil CPU 70%, mémoire 75%)",
+          "rationale": "Toutes les métriques saturent simultanément, signature d'un plafond mono-nœud",
+          "expected_impact": "Éliminer >90% des pics de surcharge similaires"
+        },
+        {
+          "priority": "P2",
+          "action": "Investiguer le throttling thermique (température au-dessus de 80°C observée)",
+          "rationale": "Au-delà de 80°C la fréquence CPU est silencieusement réduite, aggravant la latence",
+          "expected_impact": "Stabiliser la latence p95"
+        }
+      ]
+    },
+    {
+      "id": "INC-103",
+      "incident_class": "overload_spike",
+      "severity": "critical",
+      "start": "2023-10-11T12:00:00Z",
+      "end": "2023-10-11T12:00:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "cpu_high",
+        "mem_high",
+        "latency_high",
+        "disk_high",
+        "iowait_high",
+        "error_high",
+        "temp_high",
+        "power_high",
+        "conn_high",
+        "latency_zscore",
+        "api_degraded"
+      ],
+      "evidence": {
+        "cpu_usage_max": 94.0,
+        "memory_usage_max": 90.0,
+        "latency_ms_max": 377.0,
+        "disk_usage_max": 92.0,
+        "io_wait_max": 11.0,
+        "error_rate_max": 0.13,
+        "temperature_celsius_max": 83.0,
+        "power_consumption_watts_max": 357.0,
+        "active_connections_max": 126.0
+      },
+      "probable_cause": "Saturation simultanée de plusieurs ressources (CPU, mémoire, latence, disque, température), signature d'un nœud applicatif sous-dimensionné face à un pic de charge ; cascade de retries amplifiant la pression CPU.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Activer l'autoscaling horizontal sur le tier applicatif (HPA seuil CPU 70%, mémoire 75%)",
+          "rationale": "Toutes les métriques saturent simultanément, signature d'un plafond mono-nœud",
+          "expected_impact": "Éliminer >90% des pics de surcharge similaires"
+        },
+        {
+          "priority": "P2",
+          "action": "Investiguer le throttling thermique (température au-dessus de 80°C observée)",
+          "rationale": "Au-delà de 80°C la fréquence CPU est silencieusement réduite, aggravant la latence",
+          "expected_impact": "Stabiliser la latence p95"
+        }
+      ]
+    },
+    {
+      "id": "INC-098",
+      "incident_class": "overload_spike",
+      "severity": "critical",
+      "start": "2023-10-11T02:00:00Z",
+      "end": "2023-10-11T02:00:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "cpu_high",
+        "mem_high",
+        "latency_high",
+        "disk_high",
+        "iowait_high",
+        "error_high",
+        "temp_high",
+        "power_high",
+        "conn_high",
+        "api_degraded"
+      ],
+      "evidence": {
+        "cpu_usage_max": 93.0,
+        "memory_usage_max": 88.0,
+        "latency_ms_max": 343.0,
+        "disk_usage_max": 97.0,
+        "io_wait_max": 13.0,
+        "error_rate_max": 0.12,
+        "temperature_celsius_max": 83.0,
+        "power_consumption_watts_max": 356.0,
+        "active_connections_max": 133.0
+      },
+      "probable_cause": "Saturation simultanée de plusieurs ressources (CPU, mémoire, latence, disque, température), signature d'un nœud applicatif sous-dimensionné face à un pic de charge ; cascade de retries amplifiant la pression CPU.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Activer l'autoscaling horizontal sur le tier applicatif (HPA seuil CPU 70%, mémoire 75%)",
+          "rationale": "Toutes les métriques saturent simultanément, signature d'un plafond mono-nœud",
+          "expected_impact": "Éliminer >90% des pics de surcharge similaires"
+        },
+        {
+          "priority": "P2",
+          "action": "Investiguer le throttling thermique (température au-dessus de 80°C observée)",
+          "rationale": "Au-delà de 80°C la fréquence CPU est silencieusement réduite, aggravant la latence",
+          "expected_impact": "Stabiliser la latence p95"
+        }
+      ]
+    },
+    {
+      "id": "INC-096",
+      "incident_class": "overload_spike",
+      "severity": "critical",
+      "start": "2023-10-10T21:00:00Z",
+      "end": "2023-10-10T21:00:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "cpu_high",
+        "mem_high",
+        "latency_high",
+        "disk_high",
+        "iowait_high",
+        "error_high",
+        "temp_high",
+        "power_high",
+        "conn_high",
+        "cpu_zscore",
+        "api_degraded"
+      ],
+      "evidence": {
+        "cpu_usage_max": 98.0,
+        "memory_usage_max": 92.0,
+        "latency_ms_max": 315.0,
+        "disk_usage_max": 95.0,
+        "io_wait_max": 11.0,
+        "error_rate_max": 0.11,
+        "temperature_celsius_max": 86.0,
+        "power_consumption_watts_max": 376.0,
+        "active_connections_max": 128.0
+      },
+      "probable_cause": "Saturation simultanée de plusieurs ressources (CPU, mémoire, latence, disque, température), signature d'un nœud applicatif sous-dimensionné face à un pic de charge ; cascade de retries amplifiant la pression CPU.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Activer l'autoscaling horizontal sur le tier applicatif (HPA seuil CPU 70%, mémoire 75%)",
+          "rationale": "Toutes les métriques saturent simultanément, signature d'un plafond mono-nœud",
+          "expected_impact": "Éliminer >90% des pics de surcharge similaires"
+        },
+        {
+          "priority": "P2",
+          "action": "Investiguer le throttling thermique (température au-dessus de 80°C observée)",
+          "rationale": "Au-delà de 80°C la fréquence CPU est silencieusement réduite, aggravant la latence",
+          "expected_impact": "Stabiliser la latence p95"
+        }
+      ]
+    },
+    {
+      "id": "INC-092",
+      "incident_class": "overload_spike",
+      "severity": "critical",
+      "start": "2023-10-10T11:00:00Z",
+      "end": "2023-10-10T11:00:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "cpu_high",
+        "mem_high",
+        "latency_high",
+        "disk_high",
+        "iowait_high",
+        "error_high",
+        "temp_high",
+        "power_high",
+        "conn_high",
+        "cpu_zscore",
+        "latency_zscore",
+        "api_degraded"
+      ],
+      "evidence": {
+        "cpu_usage_max": 99.0,
+        "memory_usage_max": 86.0,
+        "latency_ms_max": 383.0,
+        "disk_usage_max": 94.0,
+        "io_wait_max": 12.0,
+        "error_rate_max": 0.11,
+        "temperature_celsius_max": 83.0,
+        "power_consumption_watts_max": 354.0,
+        "active_connections_max": 133.0
+      },
+      "probable_cause": "Saturation simultanée de plusieurs ressources (CPU, mémoire, latence, disque, température), signature d'un nœud applicatif sous-dimensionné face à un pic de charge ; cascade de retries amplifiant la pression CPU.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Activer l'autoscaling horizontal sur le tier applicatif (HPA seuil CPU 70%, mémoire 75%)",
+          "rationale": "Toutes les métriques saturent simultanément, signature d'un plafond mono-nœud",
+          "expected_impact": "Éliminer >90% des pics de surcharge similaires"
+        },
+        {
+          "priority": "P2",
+          "action": "Investiguer le throttling thermique (température au-dessus de 80°C observée)",
+          "rationale": "Au-delà de 80°C la fréquence CPU est silencieusement réduite, aggravant la latence",
+          "expected_impact": "Stabiliser la latence p95"
+        }
+      ]
+    },
+    {
+      "id": "INC-090",
+      "incident_class": "overload_spike",
+      "severity": "critical",
+      "start": "2023-10-10T06:00:00Z",
+      "end": "2023-10-10T06:00:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "cpu_high",
+        "mem_high",
+        "latency_high",
+        "disk_high",
+        "iowait_high",
+        "error_high",
+        "temp_high",
+        "power_high",
+        "conn_high",
+        "cpu_zscore",
+        "api_degraded"
+      ],
+      "evidence": {
+        "cpu_usage_max": 98.0,
+        "memory_usage_max": 89.0,
+        "latency_ms_max": 320.0,
+        "disk_usage_max": 96.0,
+        "io_wait_max": 12.0,
+        "error_rate_max": 0.11,
+        "temperature_celsius_max": 85.0,
+        "power_consumption_watts_max": 386.0,
+        "active_connections_max": 126.0
+      },
+      "probable_cause": "Saturation simultanée de plusieurs ressources (CPU, mémoire, latence, disque, température), signature d'un nœud applicatif sous-dimensionné face à un pic de charge ; cascade de retries amplifiant la pression CPU.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Activer l'autoscaling horizontal sur le tier applicatif (HPA seuil CPU 70%, mémoire 75%)",
+          "rationale": "Toutes les métriques saturent simultanément, signature d'un plafond mono-nœud",
+          "expected_impact": "Éliminer >90% des pics de surcharge similaires"
+        },
+        {
+          "priority": "P2",
+          "action": "Investiguer le throttling thermique (température au-dessus de 80°C observée)",
+          "rationale": "Au-delà de 80°C la fréquence CPU est silencieusement réduite, aggravant la latence",
+          "expected_impact": "Stabiliser la latence p95"
+        }
+      ]
+    },
+    {
+      "id": "INC-088",
+      "incident_class": "overload_spike",
+      "severity": "critical",
+      "start": "2023-10-10T01:00:00Z",
+      "end": "2023-10-10T01:00:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "cpu_high",
+        "mem_high",
+        "latency_high",
+        "disk_high",
+        "iowait_high",
+        "error_high",
+        "temp_high",
+        "power_high",
+        "conn_high",
+        "api_degraded"
+      ],
+      "evidence": {
+        "cpu_usage_max": 97.0,
+        "memory_usage_max": 88.0,
+        "latency_ms_max": 336.0,
+        "disk_usage_max": 96.0,
+        "io_wait_max": 11.0,
+        "error_rate_max": 0.13,
+        "temperature_celsius_max": 87.0,
+        "power_consumption_watts_max": 368.0,
+        "active_connections_max": 125.0
+      },
+      "probable_cause": "Saturation simultanée de plusieurs ressources (CPU, mémoire, latence, disque, température), signature d'un nœud applicatif sous-dimensionné face à un pic de charge ; cascade de retries amplifiant la pression CPU.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Activer l'autoscaling horizontal sur le tier applicatif (HPA seuil CPU 70%, mémoire 75%)",
+          "rationale": "Toutes les métriques saturent simultanément, signature d'un plafond mono-nœud",
+          "expected_impact": "Éliminer >90% des pics de surcharge similaires"
+        },
+        {
+          "priority": "P2",
+          "action": "Investiguer le throttling thermique (température au-dessus de 80°C observée)",
+          "rationale": "Au-delà de 80°C la fréquence CPU est silencieusement réduite, aggravant la latence",
+          "expected_impact": "Stabiliser la latence p95"
+        }
+      ]
+    },
+    {
+      "id": "INC-084",
+      "incident_class": "overload_spike",
+      "severity": "critical",
+      "start": "2023-10-09T15:00:00Z",
+      "end": "2023-10-09T15:00:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "cpu_high",
+        "mem_high",
+        "latency_high",
+        "disk_high",
+        "iowait_high",
+        "error_high",
+        "temp_high",
+        "power_high",
+        "conn_high",
+        "api_degraded"
+      ],
+      "evidence": {
+        "cpu_usage_max": 94.0,
+        "memory_usage_max": 85.0,
+        "latency_ms_max": 353.0,
+        "disk_usage_max": 95.0,
+        "io_wait_max": 13.0,
+        "error_rate_max": 0.13,
+        "temperature_celsius_max": 89.0,
+        "power_consumption_watts_max": 382.0,
+        "active_connections_max": 125.0
+      },
+      "probable_cause": "Saturation simultanée de plusieurs ressources (CPU, mémoire, latence, disque, température), signature d'un nœud applicatif sous-dimensionné face à un pic de charge ; cascade de retries amplifiant la pression CPU.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Activer l'autoscaling horizontal sur le tier applicatif (HPA seuil CPU 70%, mémoire 75%)",
+          "rationale": "Toutes les métriques saturent simultanément, signature d'un plafond mono-nœud",
+          "expected_impact": "Éliminer >90% des pics de surcharge similaires"
+        },
+        {
+          "priority": "P2",
+          "action": "Investiguer le throttling thermique (température au-dessus de 80°C observée)",
+          "rationale": "Au-delà de 80°C la fréquence CPU est silencieusement réduite, aggravant la latence",
+          "expected_impact": "Stabiliser la latence p95"
+        }
+      ]
+    },
+    {
+      "id": "INC-082",
+      "incident_class": "overload_spike",
+      "severity": "critical",
+      "start": "2023-10-09T10:00:00Z",
+      "end": "2023-10-09T10:00:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "cpu_high",
+        "mem_high",
+        "latency_high",
+        "disk_high",
+        "iowait_high",
+        "error_high",
+        "temp_high",
+        "power_high",
+        "conn_high",
+        "latency_zscore",
+        "api_degraded"
+      ],
+      "evidence": {
+        "cpu_usage_max": 90.0,
+        "memory_usage_max": 90.0,
+        "latency_ms_max": 377.0,
+        "disk_usage_max": 94.0,
+        "io_wait_max": 13.0,
+        "error_rate_max": 0.12,
+        "temperature_celsius_max": 81.0,
+        "power_consumption_watts_max": 378.0,
+        "active_connections_max": 125.0
+      },
+      "probable_cause": "Saturation simultanée de plusieurs ressources (CPU, mémoire, latence, disque, température), signature d'un nœud applicatif sous-dimensionné face à un pic de charge ; cascade de retries amplifiant la pression CPU.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Activer l'autoscaling horizontal sur le tier applicatif (HPA seuil CPU 70%, mémoire 75%)",
+          "rationale": "Toutes les métriques saturent simultanément, signature d'un plafond mono-nœud",
+          "expected_impact": "Éliminer >90% des pics de surcharge similaires"
+        },
+        {
+          "priority": "P2",
+          "action": "Investiguer le throttling thermique (température au-dessus de 80°C observée)",
+          "rationale": "Au-delà de 80°C la fréquence CPU est silencieusement réduite, aggravant la latence",
+          "expected_impact": "Stabiliser la latence p95"
+        }
+      ]
+    },
+    {
+      "id": "INC-077",
+      "incident_class": "overload_spike",
+      "severity": "critical",
+      "start": "2023-10-09T00:00:00Z",
+      "end": "2023-10-09T00:00:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "cpu_high",
+        "mem_high",
+        "latency_high",
+        "disk_high",
+        "iowait_high",
+        "error_high",
+        "temp_high",
+        "power_high",
+        "conn_high",
+        "api_degraded"
+      ],
+      "evidence": {
+        "cpu_usage_max": 96.0,
+        "memory_usage_max": 87.0,
+        "latency_ms_max": 340.0,
+        "disk_usage_max": 88.0,
+        "io_wait_max": 14.0,
+        "error_rate_max": 0.13,
+        "temperature_celsius_max": 85.0,
+        "power_consumption_watts_max": 388.0,
+        "active_connections_max": 126.0
+      },
+      "probable_cause": "Saturation simultanée de plusieurs ressources (CPU, mémoire, latence, disque, température), signature d'un nœud applicatif sous-dimensionné face à un pic de charge ; cascade de retries amplifiant la pression CPU.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Activer l'autoscaling horizontal sur le tier applicatif (HPA seuil CPU 70%, mémoire 75%)",
+          "rationale": "Toutes les métriques saturent simultanément, signature d'un plafond mono-nœud",
+          "expected_impact": "Éliminer >90% des pics de surcharge similaires"
+        },
+        {
+          "priority": "P2",
+          "action": "Investiguer le throttling thermique (température au-dessus de 80°C observée)",
+          "rationale": "Au-delà de 80°C la fréquence CPU est silencieusement réduite, aggravant la latence",
+          "expected_impact": "Stabiliser la latence p95"
+        }
+      ]
+    },
+    {
+      "id": "INC-075",
+      "incident_class": "overload_spike",
+      "severity": "critical",
+      "start": "2023-10-08T19:00:00Z",
+      "end": "2023-10-08T19:00:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "cpu_high",
+        "mem_high",
+        "latency_high",
+        "disk_high",
+        "iowait_high",
+        "error_high",
+        "temp_high",
+        "power_high",
+        "conn_high",
+        "api_degraded"
+      ],
+      "evidence": {
+        "cpu_usage_max": 96.0,
+        "memory_usage_max": 91.0,
+        "latency_ms_max": 318.0,
+        "disk_usage_max": 91.0,
+        "io_wait_max": 12.0,
+        "error_rate_max": 0.13,
+        "temperature_celsius_max": 87.0,
+        "power_consumption_watts_max": 370.0,
+        "active_connections_max": 136.0
+      },
+      "probable_cause": "Saturation simultanée de plusieurs ressources (CPU, mémoire, latence, disque, température), signature d'un nœud applicatif sous-dimensionné face à un pic de charge ; cascade de retries amplifiant la pression CPU.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Activer l'autoscaling horizontal sur le tier applicatif (HPA seuil CPU 70%, mémoire 75%)",
+          "rationale": "Toutes les métriques saturent simultanément, signature d'un plafond mono-nœud",
+          "expected_impact": "Éliminer >90% des pics de surcharge similaires"
+        },
+        {
+          "priority": "P2",
+          "action": "Investiguer le throttling thermique (température au-dessus de 80°C observée)",
+          "rationale": "Au-delà de 80°C la fréquence CPU est silencieusement réduite, aggravant la latence",
+          "expected_impact": "Stabiliser la latence p95"
+        }
+      ]
+    },
+    {
+      "id": "INC-073",
+      "incident_class": "overload_spike",
+      "severity": "critical",
+      "start": "2023-10-08T14:00:00Z",
+      "end": "2023-10-08T14:00:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "cpu_high",
+        "mem_high",
+        "latency_high",
+        "disk_high",
+        "iowait_high",
+        "error_high",
+        "temp_high",
+        "power_high",
+        "conn_high",
+        "latency_zscore",
+        "api_degraded"
+      ],
+      "evidence": {
+        "cpu_usage_max": 95.0,
+        "memory_usage_max": 84.0,
+        "latency_ms_max": 382.0,
+        "disk_usage_max": 94.0,
+        "io_wait_max": 11.0,
+        "error_rate_max": 0.11,
+        "temperature_celsius_max": 81.0,
+        "power_consumption_watts_max": 388.0,
+        "active_connections_max": 127.0
+      },
+      "probable_cause": "Saturation simultanée de plusieurs ressources (CPU, mémoire, latence, disque, température), signature d'un nœud applicatif sous-dimensionné face à un pic de charge ; cascade de retries amplifiant la pression CPU.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Activer l'autoscaling horizontal sur le tier applicatif (HPA seuil CPU 70%, mémoire 75%)",
+          "rationale": "Toutes les métriques saturent simultanément, signature d'un plafond mono-nœud",
+          "expected_impact": "Éliminer >90% des pics de surcharge similaires"
+        },
+        {
+          "priority": "P2",
+          "action": "Investiguer le throttling thermique (température au-dessus de 80°C observée)",
+          "rationale": "Au-delà de 80°C la fréquence CPU est silencieusement réduite, aggravant la latence",
+          "expected_impact": "Stabiliser la latence p95"
+        }
+      ]
+    },
+    {
+      "id": "INC-069",
+      "incident_class": "overload_spike",
+      "severity": "critical",
+      "start": "2023-10-08T04:00:00Z",
+      "end": "2023-10-08T04:00:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "cpu_high",
+        "mem_high",
+        "latency_high",
+        "disk_high",
+        "iowait_high",
+        "error_high",
+        "temp_high",
+        "power_high",
+        "conn_high",
+        "api_degraded"
+      ],
+      "evidence": {
+        "cpu_usage_max": 96.0,
+        "memory_usage_max": 92.0,
+        "latency_ms_max": 336.0,
+        "disk_usage_max": 92.0,
+        "io_wait_max": 13.0,
+        "error_rate_max": 0.13,
+        "temperature_celsius_max": 83.0,
+        "power_consumption_watts_max": 368.0,
+        "active_connections_max": 129.0
+      },
+      "probable_cause": "Saturation simultanée de plusieurs ressources (CPU, mémoire, latence, disque, température), signature d'un nœud applicatif sous-dimensionné face à un pic de charge ; cascade de retries amplifiant la pression CPU.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Activer l'autoscaling horizontal sur le tier applicatif (HPA seuil CPU 70%, mémoire 75%)",
+          "rationale": "Toutes les métriques saturent simultanément, signature d'un plafond mono-nœud",
+          "expected_impact": "Éliminer >90% des pics de surcharge similaires"
+        },
+        {
+          "priority": "P2",
+          "action": "Investiguer le throttling thermique (température au-dessus de 80°C observée)",
+          "rationale": "Au-delà de 80°C la fréquence CPU est silencieusement réduite, aggravant la latence",
+          "expected_impact": "Stabiliser la latence p95"
+        }
+      ]
+    },
+    {
+      "id": "INC-067",
+      "incident_class": "overload_spike",
+      "severity": "critical",
+      "start": "2023-10-07T23:00:00Z",
+      "end": "2023-10-07T23:00:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "cpu_high",
+        "mem_high",
+        "latency_high",
+        "disk_high",
+        "error_high",
+        "temp_high",
+        "power_high",
+        "conn_high",
+        "api_degraded"
+      ],
+      "evidence": {
+        "cpu_usage_max": 96.0,
+        "memory_usage_max": 87.0,
+        "latency_ms_max": 319.0,
+        "disk_usage_max": 93.0,
+        "io_wait_max": 10.0,
+        "error_rate_max": 0.12,
+        "temperature_celsius_max": 82.0,
+        "power_consumption_watts_max": 357.0,
+        "active_connections_max": 130.0
+      },
+      "probable_cause": "Saturation simultanée de plusieurs ressources (CPU, mémoire, latence, disque, température), signature d'un nœud applicatif sous-dimensionné face à un pic de charge ; cascade de retries amplifiant la pression CPU.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Activer l'autoscaling horizontal sur le tier applicatif (HPA seuil CPU 70%, mémoire 75%)",
+          "rationale": "Toutes les métriques saturent simultanément, signature d'un plafond mono-nœud",
+          "expected_impact": "Éliminer >90% des pics de surcharge similaires"
+        },
+        {
+          "priority": "P2",
+          "action": "Investiguer le throttling thermique (température au-dessus de 80°C observée)",
+          "rationale": "Au-delà de 80°C la fréquence CPU est silencieusement réduite, aggravant la latence",
+          "expected_impact": "Stabiliser la latence p95"
+        }
+      ]
+    },
+    {
+      "id": "INC-064",
+      "incident_class": "overload_spike",
+      "severity": "critical",
+      "start": "2023-10-07T13:00:00Z",
+      "end": "2023-10-07T13:00:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "cpu_high",
+        "mem_high",
+        "latency_high",
+        "disk_high",
+        "iowait_high",
+        "error_high",
+        "temp_high",
+        "power_high",
+        "conn_high",
+        "api_degraded"
+      ],
+      "evidence": {
+        "cpu_usage_max": 93.0,
+        "memory_usage_max": 92.0,
+        "latency_ms_max": 342.0,
+        "disk_usage_max": 95.0,
+        "io_wait_max": 13.0,
+        "error_rate_max": 0.13,
+        "temperature_celsius_max": 88.0,
+        "power_consumption_watts_max": 377.0,
+        "active_connections_max": 133.0
+      },
+      "probable_cause": "Saturation simultanée de plusieurs ressources (CPU, mémoire, latence, disque, température), signature d'un nœud applicatif sous-dimensionné face à un pic de charge ; cascade de retries amplifiant la pression CPU.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Activer l'autoscaling horizontal sur le tier applicatif (HPA seuil CPU 70%, mémoire 75%)",
+          "rationale": "Toutes les métriques saturent simultanément, signature d'un plafond mono-nœud",
+          "expected_impact": "Éliminer >90% des pics de surcharge similaires"
+        },
+        {
+          "priority": "P2",
+          "action": "Investiguer le throttling thermique (température au-dessus de 80°C observée)",
+          "rationale": "Au-delà de 80°C la fréquence CPU est silencieusement réduite, aggravant la latence",
+          "expected_impact": "Stabiliser la latence p95"
+        }
+      ]
+    },
+    {
+      "id": "INC-061",
+      "incident_class": "overload_spike",
+      "severity": "critical",
+      "start": "2023-10-07T08:00:00Z",
+      "end": "2023-10-07T08:00:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "cpu_high",
+        "mem_high",
+        "latency_high",
+        "disk_high",
+        "iowait_high",
+        "error_high",
+        "temp_high",
+        "power_high",
+        "conn_high",
+        "api_degraded"
+      ],
+      "evidence": {
+        "cpu_usage_max": 91.0,
+        "memory_usage_max": 87.0,
+        "latency_ms_max": 327.0,
+        "disk_usage_max": 90.0,
+        "io_wait_max": 14.0,
+        "error_rate_max": 0.13,
+        "temperature_celsius_max": 87.0,
+        "power_consumption_watts_max": 381.0,
+        "active_connections_max": 130.0
+      },
+      "probable_cause": "Saturation simultanée de plusieurs ressources (CPU, mémoire, latence, disque, température), signature d'un nœud applicatif sous-dimensionné face à un pic de charge ; cascade de retries amplifiant la pression CPU.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Activer l'autoscaling horizontal sur le tier applicatif (HPA seuil CPU 70%, mémoire 75%)",
+          "rationale": "Toutes les métriques saturent simultanément, signature d'un plafond mono-nœud",
+          "expected_impact": "Éliminer >90% des pics de surcharge similaires"
+        },
+        {
+          "priority": "P2",
+          "action": "Investiguer le throttling thermique (température au-dessus de 80°C observée)",
+          "rationale": "Au-delà de 80°C la fréquence CPU est silencieusement réduite, aggravant la latence",
+          "expected_impact": "Stabiliser la latence p95"
+        }
+      ]
+    },
+    {
+      "id": "INC-059",
+      "incident_class": "overload_spike",
+      "severity": "critical",
+      "start": "2023-10-07T03:00:00Z",
+      "end": "2023-10-07T03:00:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "cpu_high",
+        "mem_high",
+        "latency_high",
+        "disk_high",
+        "error_high",
+        "temp_high",
+        "power_high",
+        "conn_high",
+        "cpu_zscore",
+        "api_degraded"
+      ],
+      "evidence": {
+        "cpu_usage_max": 98.0,
+        "memory_usage_max": 89.0,
+        "latency_ms_max": 350.0,
+        "disk_usage_max": 95.0,
+        "io_wait_max": 10.0,
+        "error_rate_max": 0.13,
+        "temperature_celsius_max": 85.0,
+        "power_consumption_watts_max": 359.0,
+        "active_connections_max": 131.0
+      },
+      "probable_cause": "Saturation simultanée de plusieurs ressources (CPU, mémoire, latence, disque, température), signature d'un nœud applicatif sous-dimensionné face à un pic de charge ; cascade de retries amplifiant la pression CPU.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Activer l'autoscaling horizontal sur le tier applicatif (HPA seuil CPU 70%, mémoire 75%)",
+          "rationale": "Toutes les métriques saturent simultanément, signature d'un plafond mono-nœud",
+          "expected_impact": "Éliminer >90% des pics de surcharge similaires"
+        },
+        {
+          "priority": "P2",
+          "action": "Investiguer le throttling thermique (température au-dessus de 80°C observée)",
+          "rationale": "Au-delà de 80°C la fréquence CPU est silencieusement réduite, aggravant la latence",
+          "expected_impact": "Stabiliser la latence p95"
+        }
+      ]
+    },
+    {
+      "id": "INC-054",
+      "incident_class": "overload_spike",
+      "severity": "critical",
+      "start": "2023-10-06T17:00:00Z",
+      "end": "2023-10-06T17:00:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "cpu_high",
+        "mem_high",
+        "latency_high",
+        "disk_high",
+        "error_high",
+        "temp_high",
+        "power_high",
+        "conn_high",
+        "api_degraded"
+      ],
+      "evidence": {
+        "cpu_usage_max": 94.0,
+        "memory_usage_max": 89.0,
+        "latency_ms_max": 320.0,
+        "disk_usage_max": 92.0,
+        "io_wait_max": 10.0,
+        "error_rate_max": 0.13,
+        "temperature_celsius_max": 87.0,
+        "power_consumption_watts_max": 361.0,
+        "active_connections_max": 134.0
+      },
+      "probable_cause": "Saturation simultanée de plusieurs ressources (CPU, mémoire, latence, disque, température), signature d'un nœud applicatif sous-dimensionné face à un pic de charge ; cascade de retries amplifiant la pression CPU.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Activer l'autoscaling horizontal sur le tier applicatif (HPA seuil CPU 70%, mémoire 75%)",
+          "rationale": "Toutes les métriques saturent simultanément, signature d'un plafond mono-nœud",
+          "expected_impact": "Éliminer >90% des pics de surcharge similaires"
+        },
+        {
+          "priority": "P2",
+          "action": "Investiguer le throttling thermique (température au-dessus de 80°C observée)",
+          "rationale": "Au-delà de 80°C la fréquence CPU est silencieusement réduite, aggravant la latence",
+          "expected_impact": "Stabiliser la latence p95"
+        }
+      ]
+    },
+    {
+      "id": "INC-052",
+      "incident_class": "overload_spike",
+      "severity": "critical",
+      "start": "2023-10-06T12:00:00Z",
+      "end": "2023-10-06T12:00:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "cpu_high",
+        "mem_high",
+        "latency_high",
+        "disk_high",
+        "iowait_high",
+        "error_high",
+        "temp_high",
+        "power_high",
+        "conn_high",
+        "api_degraded"
+      ],
+      "evidence": {
+        "cpu_usage_max": 92.0,
+        "memory_usage_max": 89.0,
+        "latency_ms_max": 324.0,
+        "disk_usage_max": 91.0,
+        "io_wait_max": 12.0,
+        "error_rate_max": 0.12,
+        "temperature_celsius_max": 82.0,
+        "power_consumption_watts_max": 361.0,
+        "active_connections_max": 128.0
+      },
+      "probable_cause": "Saturation simultanée de plusieurs ressources (CPU, mémoire, latence, disque, température), signature d'un nœud applicatif sous-dimensionné face à un pic de charge ; cascade de retries amplifiant la pression CPU.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Activer l'autoscaling horizontal sur le tier applicatif (HPA seuil CPU 70%, mémoire 75%)",
+          "rationale": "Toutes les métriques saturent simultanément, signature d'un plafond mono-nœud",
+          "expected_impact": "Éliminer >90% des pics de surcharge similaires"
+        },
+        {
+          "priority": "P2",
+          "action": "Investiguer le throttling thermique (température au-dessus de 80°C observée)",
+          "rationale": "Au-delà de 80°C la fréquence CPU est silencieusement réduite, aggravant la latence",
+          "expected_impact": "Stabiliser la latence p95"
+        }
+      ]
+    },
+    {
+      "id": "INC-048",
+      "incident_class": "overload_spike",
+      "severity": "critical",
+      "start": "2023-10-06T02:00:00Z",
+      "end": "2023-10-06T02:00:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "cpu_high",
+        "mem_high",
+        "latency_high",
+        "disk_high",
+        "iowait_high",
+        "error_high",
+        "temp_high",
+        "power_high",
+        "conn_high",
+        "api_degraded"
+      ],
+      "evidence": {
+        "cpu_usage_max": 94.0,
+        "memory_usage_max": 91.0,
+        "latency_ms_max": 355.0,
+        "disk_usage_max": 92.0,
+        "io_wait_max": 13.0,
+        "error_rate_max": 0.12,
+        "temperature_celsius_max": 88.0,
+        "power_consumption_watts_max": 355.0,
+        "active_connections_max": 130.0
+      },
+      "probable_cause": "Saturation simultanée de plusieurs ressources (CPU, mémoire, latence, disque, température), signature d'un nœud applicatif sous-dimensionné face à un pic de charge ; cascade de retries amplifiant la pression CPU.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Activer l'autoscaling horizontal sur le tier applicatif (HPA seuil CPU 70%, mémoire 75%)",
+          "rationale": "Toutes les métriques saturent simultanément, signature d'un plafond mono-nœud",
+          "expected_impact": "Éliminer >90% des pics de surcharge similaires"
+        },
+        {
+          "priority": "P2",
+          "action": "Investiguer le throttling thermique (température au-dessus de 80°C observée)",
+          "rationale": "Au-delà de 80°C la fréquence CPU est silencieusement réduite, aggravant la latence",
+          "expected_impact": "Stabiliser la latence p95"
+        }
+      ]
+    },
+    {
+      "id": "INC-046",
+      "incident_class": "overload_spike",
+      "severity": "critical",
+      "start": "2023-10-05T21:00:00Z",
+      "end": "2023-10-05T21:00:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "cpu_high",
+        "mem_high",
+        "latency_high",
+        "disk_high",
+        "iowait_high",
+        "error_high",
+        "temp_high",
+        "power_high",
+        "conn_high",
+        "api_degraded"
+      ],
+      "evidence": {
+        "cpu_usage_max": 93.0,
+        "memory_usage_max": 86.0,
+        "latency_ms_max": 347.0,
+        "disk_usage_max": 97.0,
+        "io_wait_max": 12.0,
+        "error_rate_max": 0.13,
+        "temperature_celsius_max": 85.0,
+        "power_consumption_watts_max": 386.0,
+        "active_connections_max": 129.0
+      },
+      "probable_cause": "Saturation simultanée de plusieurs ressources (CPU, mémoire, latence, disque, température), signature d'un nœud applicatif sous-dimensionné face à un pic de charge ; cascade de retries amplifiant la pression CPU.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Activer l'autoscaling horizontal sur le tier applicatif (HPA seuil CPU 70%, mémoire 75%)",
+          "rationale": "Toutes les métriques saturent simultanément, signature d'un plafond mono-nœud",
+          "expected_impact": "Éliminer >90% des pics de surcharge similaires"
+        },
+        {
+          "priority": "P2",
+          "action": "Investiguer le throttling thermique (température au-dessus de 80°C observée)",
+          "rationale": "Au-delà de 80°C la fréquence CPU est silencieusement réduite, aggravant la latence",
+          "expected_impact": "Stabiliser la latence p95"
+        }
+      ]
+    },
+    {
+      "id": "INC-044",
+      "incident_class": "overload_spike",
+      "severity": "critical",
+      "start": "2023-10-05T16:00:00Z",
+      "end": "2023-10-05T16:00:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "cpu_high",
+        "mem_high",
+        "latency_high",
+        "disk_high",
+        "iowait_high",
+        "error_high",
+        "temp_high",
+        "power_high",
+        "conn_high",
+        "api_degraded"
+      ],
+      "evidence": {
+        "cpu_usage_max": 95.0,
+        "memory_usage_max": 85.0,
+        "latency_ms_max": 325.0,
+        "disk_usage_max": 87.0,
+        "io_wait_max": 14.0,
+        "error_rate_max": 0.11,
+        "temperature_celsius_max": 82.0,
+        "power_consumption_watts_max": 373.0,
+        "active_connections_max": 125.0
+      },
+      "probable_cause": "Saturation simultanée de plusieurs ressources (CPU, mémoire, latence, disque, température), signature d'un nœud applicatif sous-dimensionné face à un pic de charge ; cascade de retries amplifiant la pression CPU.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Activer l'autoscaling horizontal sur le tier applicatif (HPA seuil CPU 70%, mémoire 75%)",
+          "rationale": "Toutes les métriques saturent simultanément, signature d'un plafond mono-nœud",
+          "expected_impact": "Éliminer >90% des pics de surcharge similaires"
+        },
+        {
+          "priority": "P2",
+          "action": "Investiguer le throttling thermique (température au-dessus de 80°C observée)",
+          "rationale": "Au-delà de 80°C la fréquence CPU est silencieusement réduite, aggravant la latence",
+          "expected_impact": "Stabiliser la latence p95"
+        }
+      ]
+    },
+    {
+      "id": "INC-040",
+      "incident_class": "overload_spike",
+      "severity": "critical",
+      "start": "2023-10-05T06:00:00Z",
+      "end": "2023-10-05T06:00:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "cpu_high",
+        "mem_high",
+        "latency_high",
+        "disk_high",
+        "iowait_high",
+        "error_high",
+        "temp_high",
+        "power_high",
+        "conn_high",
+        "api_degraded"
+      ],
+      "evidence": {
+        "cpu_usage_max": 97.0,
+        "memory_usage_max": 90.0,
+        "latency_ms_max": 331.0,
+        "disk_usage_max": 89.0,
+        "io_wait_max": 12.0,
+        "error_rate_max": 0.12,
+        "temperature_celsius_max": 84.0,
+        "power_consumption_watts_max": 386.0,
+        "active_connections_max": 136.0
+      },
+      "probable_cause": "Saturation simultanée de plusieurs ressources (CPU, mémoire, latence, disque, température), signature d'un nœud applicatif sous-dimensionné face à un pic de charge ; cascade de retries amplifiant la pression CPU.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Activer l'autoscaling horizontal sur le tier applicatif (HPA seuil CPU 70%, mémoire 75%)",
+          "rationale": "Toutes les métriques saturent simultanément, signature d'un plafond mono-nœud",
+          "expected_impact": "Éliminer >90% des pics de surcharge similaires"
+        },
+        {
+          "priority": "P2",
+          "action": "Investiguer le throttling thermique (température au-dessus de 80°C observée)",
+          "rationale": "Au-delà de 80°C la fréquence CPU est silencieusement réduite, aggravant la latence",
+          "expected_impact": "Stabiliser la latence p95"
+        }
+      ]
+    },
+    {
+      "id": "INC-038",
+      "incident_class": "overload_spike",
+      "severity": "critical",
+      "start": "2023-10-05T01:00:00Z",
+      "end": "2023-10-05T01:00:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "cpu_high",
+        "mem_high",
+        "latency_high",
+        "disk_high",
+        "iowait_high",
+        "error_high",
+        "temp_high",
+        "power_high",
+        "conn_high",
+        "api_degraded"
+      ],
+      "evidence": {
+        "cpu_usage_max": 95.0,
+        "memory_usage_max": 91.0,
+        "latency_ms_max": 346.0,
+        "disk_usage_max": 90.0,
+        "io_wait_max": 14.0,
+        "error_rate_max": 0.12,
+        "temperature_celsius_max": 82.0,
+        "power_consumption_watts_max": 355.0,
+        "active_connections_max": 129.0
+      },
+      "probable_cause": "Saturation simultanée de plusieurs ressources (CPU, mémoire, latence, disque, température), signature d'un nœud applicatif sous-dimensionné face à un pic de charge ; cascade de retries amplifiant la pression CPU.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Activer l'autoscaling horizontal sur le tier applicatif (HPA seuil CPU 70%, mémoire 75%)",
+          "rationale": "Toutes les métriques saturent simultanément, signature d'un plafond mono-nœud",
+          "expected_impact": "Éliminer >90% des pics de surcharge similaires"
+        },
+        {
+          "priority": "P2",
+          "action": "Investiguer le throttling thermique (température au-dessus de 80°C observée)",
+          "rationale": "Au-delà de 80°C la fréquence CPU est silencieusement réduite, aggravant la latence",
+          "expected_impact": "Stabiliser la latence p95"
+        }
+      ]
+    },
+    {
+      "id": "INC-033",
+      "incident_class": "overload_spike",
+      "severity": "critical",
+      "start": "2023-10-04T15:00:00Z",
+      "end": "2023-10-04T15:00:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "cpu_high",
+        "mem_high",
+        "latency_high",
+        "disk_high",
+        "iowait_high",
+        "error_high",
+        "temp_high",
+        "power_high",
+        "conn_high",
+        "cpu_zscore",
+        "latency_zscore",
+        "api_degraded"
+      ],
+      "evidence": {
+        "cpu_usage_max": 98.0,
+        "memory_usage_max": 84.0,
+        "latency_ms_max": 374.0,
+        "disk_usage_max": 90.0,
+        "io_wait_max": 13.0,
+        "error_rate_max": 0.12,
+        "temperature_celsius_max": 82.0,
+        "power_consumption_watts_max": 381.0,
+        "active_connections_max": 124.0
+      },
+      "probable_cause": "Saturation simultanée de plusieurs ressources (CPU, mémoire, latence, disque, température), signature d'un nœud applicatif sous-dimensionné face à un pic de charge ; cascade de retries amplifiant la pression CPU.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Activer l'autoscaling horizontal sur le tier applicatif (HPA seuil CPU 70%, mémoire 75%)",
+          "rationale": "Toutes les métriques saturent simultanément, signature d'un plafond mono-nœud",
+          "expected_impact": "Éliminer >90% des pics de surcharge similaires"
+        },
+        {
+          "priority": "P2",
+          "action": "Investiguer le throttling thermique (température au-dessus de 80°C observée)",
+          "rationale": "Au-delà de 80°C la fréquence CPU est silencieusement réduite, aggravant la latence",
+          "expected_impact": "Stabiliser la latence p95"
+        }
+      ]
+    },
+    {
+      "id": "INC-031",
+      "incident_class": "overload_spike",
+      "severity": "critical",
+      "start": "2023-10-04T10:00:00Z",
+      "end": "2023-10-04T10:00:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "cpu_high",
+        "mem_high",
+        "latency_high",
+        "disk_high",
+        "error_high",
+        "temp_high",
+        "power_high",
+        "conn_high",
+        "cpu_zscore",
+        "api_degraded"
+      ],
+      "evidence": {
+        "cpu_usage_max": 99.0,
+        "memory_usage_max": 85.0,
+        "latency_ms_max": 333.0,
+        "disk_usage_max": 88.0,
+        "io_wait_max": 10.0,
+        "error_rate_max": 0.13,
+        "temperature_celsius_max": 82.0,
+        "power_consumption_watts_max": 362.0,
+        "active_connections_max": 125.0
+      },
+      "probable_cause": "Saturation simultanée de plusieurs ressources (CPU, mémoire, latence, disque, température), signature d'un nœud applicatif sous-dimensionné face à un pic de charge ; cascade de retries amplifiant la pression CPU.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Activer l'autoscaling horizontal sur le tier applicatif (HPA seuil CPU 70%, mémoire 75%)",
+          "rationale": "Toutes les métriques saturent simultanément, signature d'un plafond mono-nœud",
+          "expected_impact": "Éliminer >90% des pics de surcharge similaires"
+        },
+        {
+          "priority": "P2",
+          "action": "Investiguer le throttling thermique (température au-dessus de 80°C observée)",
+          "rationale": "Au-delà de 80°C la fréquence CPU est silencieusement réduite, aggravant la latence",
+          "expected_impact": "Stabiliser la latence p95"
+        }
+      ]
+    },
+    {
+      "id": "INC-028",
+      "incident_class": "overload_spike",
+      "severity": "critical",
+      "start": "2023-10-04T05:00:00Z",
+      "end": "2023-10-04T05:00:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "cpu_high",
+        "mem_high",
+        "latency_high",
+        "disk_high",
+        "iowait_high",
+        "error_high",
+        "temp_high",
+        "power_high",
+        "conn_high",
+        "api_degraded"
+      ],
+      "evidence": {
+        "cpu_usage_max": 94.0,
+        "memory_usage_max": 92.0,
+        "latency_ms_max": 331.0,
+        "disk_usage_max": 90.0,
+        "io_wait_max": 12.0,
+        "error_rate_max": 0.13,
+        "temperature_celsius_max": 82.0,
+        "power_consumption_watts_max": 376.0,
+        "active_connections_max": 134.0
+      },
+      "probable_cause": "Saturation simultanée de plusieurs ressources (CPU, mémoire, latence, disque, température), signature d'un nœud applicatif sous-dimensionné face à un pic de charge ; cascade de retries amplifiant la pression CPU.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Activer l'autoscaling horizontal sur le tier applicatif (HPA seuil CPU 70%, mémoire 75%)",
+          "rationale": "Toutes les métriques saturent simultanément, signature d'un plafond mono-nœud",
+          "expected_impact": "Éliminer >90% des pics de surcharge similaires"
+        },
+        {
+          "priority": "P2",
+          "action": "Investiguer le throttling thermique (température au-dessus de 80°C observée)",
+          "rationale": "Au-delà de 80°C la fréquence CPU est silencieusement réduite, aggravant la latence",
+          "expected_impact": "Stabiliser la latence p95"
+        }
+      ]
+    },
+    {
+      "id": "INC-024",
+      "incident_class": "overload_spike",
+      "severity": "critical",
+      "start": "2023-10-03T19:00:00Z",
+      "end": "2023-10-03T19:00:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "cpu_high",
+        "mem_high",
+        "latency_high",
+        "disk_high",
+        "iowait_high",
+        "error_high",
+        "temp_high",
+        "power_high",
+        "conn_high",
+        "cpu_zscore",
+        "latency_zscore",
+        "api_degraded"
+      ],
+      "evidence": {
+        "cpu_usage_max": 98.0,
+        "memory_usage_max": 89.0,
+        "latency_ms_max": 367.0,
+        "disk_usage_max": 91.0,
+        "io_wait_max": 13.0,
+        "error_rate_max": 0.12,
+        "temperature_celsius_max": 85.0,
+        "power_consumption_watts_max": 353.0,
+        "active_connections_max": 129.0
+      },
+      "probable_cause": "Saturation simultanée de plusieurs ressources (CPU, mémoire, latence, disque, température), signature d'un nœud applicatif sous-dimensionné face à un pic de charge ; cascade de retries amplifiant la pression CPU.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Activer l'autoscaling horizontal sur le tier applicatif (HPA seuil CPU 70%, mémoire 75%)",
+          "rationale": "Toutes les métriques saturent simultanément, signature d'un plafond mono-nœud",
+          "expected_impact": "Éliminer >90% des pics de surcharge similaires"
+        },
+        {
+          "priority": "P2",
+          "action": "Investiguer le throttling thermique (température au-dessus de 80°C observée)",
+          "rationale": "Au-delà de 80°C la fréquence CPU est silencieusement réduite, aggravant la latence",
+          "expected_impact": "Stabiliser la latence p95"
+        }
+      ]
+    },
+    {
+      "id": "INC-022",
+      "incident_class": "overload_spike",
+      "severity": "critical",
+      "start": "2023-10-03T14:00:00Z",
+      "end": "2023-10-03T14:00:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "cpu_high",
+        "mem_high",
+        "latency_high",
+        "disk_high",
+        "error_high",
+        "temp_high",
+        "power_high",
+        "conn_high",
+        "latency_zscore",
+        "api_degraded"
+      ],
+      "evidence": {
+        "cpu_usage_max": 91.0,
+        "memory_usage_max": 84.0,
+        "latency_ms_max": 384.0,
+        "disk_usage_max": 94.0,
+        "io_wait_max": 10.0,
+        "error_rate_max": 0.12,
+        "temperature_celsius_max": 89.0,
+        "power_consumption_watts_max": 381.0,
+        "active_connections_max": 126.0
+      },
+      "probable_cause": "Saturation simultanée de plusieurs ressources (CPU, mémoire, latence, disque, température), signature d'un nœud applicatif sous-dimensionné face à un pic de charge ; cascade de retries amplifiant la pression CPU.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Activer l'autoscaling horizontal sur le tier applicatif (HPA seuil CPU 70%, mémoire 75%)",
+          "rationale": "Toutes les métriques saturent simultanément, signature d'un plafond mono-nœud",
+          "expected_impact": "Éliminer >90% des pics de surcharge similaires"
+        },
+        {
+          "priority": "P2",
+          "action": "Investiguer le throttling thermique (température au-dessus de 80°C observée)",
+          "rationale": "Au-delà de 80°C la fréquence CPU est silencieusement réduite, aggravant la latence",
+          "expected_impact": "Stabiliser la latence p95"
+        }
+      ]
+    },
+    {
+      "id": "INC-018",
+      "incident_class": "overload_spike",
+      "severity": "critical",
+      "start": "2023-10-03T04:00:00Z",
+      "end": "2023-10-03T04:00:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "cpu_high",
+        "mem_high",
+        "latency_high",
+        "disk_high",
+        "iowait_high",
+        "error_high",
+        "temp_high",
+        "power_high",
+        "conn_high",
+        "latency_zscore",
+        "api_degraded"
+      ],
+      "evidence": {
+        "cpu_usage_max": 93.0,
+        "memory_usage_max": 87.0,
+        "latency_ms_max": 369.0,
+        "disk_usage_max": 90.0,
+        "io_wait_max": 12.0,
+        "error_rate_max": 0.11,
+        "temperature_celsius_max": 85.0,
+        "power_consumption_watts_max": 357.0,
+        "active_connections_max": 135.0
+      },
+      "probable_cause": "Saturation simultanée de plusieurs ressources (CPU, mémoire, latence, disque, température), signature d'un nœud applicatif sous-dimensionné face à un pic de charge ; cascade de retries amplifiant la pression CPU.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Activer l'autoscaling horizontal sur le tier applicatif (HPA seuil CPU 70%, mémoire 75%)",
+          "rationale": "Toutes les métriques saturent simultanément, signature d'un plafond mono-nœud",
+          "expected_impact": "Éliminer >90% des pics de surcharge similaires"
+        },
+        {
+          "priority": "P2",
+          "action": "Investiguer le throttling thermique (température au-dessus de 80°C observée)",
+          "rationale": "Au-delà de 80°C la fréquence CPU est silencieusement réduite, aggravant la latence",
+          "expected_impact": "Stabiliser la latence p95"
+        }
+      ]
+    },
+    {
+      "id": "INC-015",
+      "incident_class": "overload_spike",
+      "severity": "critical",
+      "start": "2023-10-02T23:00:00Z",
+      "end": "2023-10-02T23:00:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "cpu_high",
+        "mem_high",
+        "latency_high",
+        "disk_high",
+        "error_high",
+        "temp_high",
+        "power_high",
+        "conn_high",
+        "api_degraded"
+      ],
+      "evidence": {
+        "cpu_usage_max": 97.0,
+        "memory_usage_max": 84.0,
+        "latency_ms_max": 349.0,
+        "disk_usage_max": 89.0,
+        "io_wait_max": 10.0,
+        "error_rate_max": 0.12,
+        "temperature_celsius_max": 83.0,
+        "power_consumption_watts_max": 358.0,
+        "active_connections_max": 130.0
+      },
+      "probable_cause": "Saturation simultanée de plusieurs ressources (CPU, mémoire, latence, disque, température), signature d'un nœud applicatif sous-dimensionné face à un pic de charge ; cascade de retries amplifiant la pression CPU.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Activer l'autoscaling horizontal sur le tier applicatif (HPA seuil CPU 70%, mémoire 75%)",
+          "rationale": "Toutes les métriques saturent simultanément, signature d'un plafond mono-nœud",
+          "expected_impact": "Éliminer >90% des pics de surcharge similaires"
+        },
+        {
+          "priority": "P2",
+          "action": "Investiguer le throttling thermique (température au-dessus de 80°C observée)",
+          "rationale": "Au-delà de 80°C la fréquence CPU est silencieusement réduite, aggravant la latence",
+          "expected_impact": "Stabiliser la latence p95"
+        }
+      ]
+    },
+    {
+      "id": "INC-013",
+      "incident_class": "overload_spike",
+      "severity": "critical",
+      "start": "2023-10-02T18:00:00Z",
+      "end": "2023-10-02T18:00:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "cpu_high",
+        "mem_high",
+        "latency_high",
+        "disk_high",
+        "iowait_high",
+        "error_high",
+        "temp_high",
+        "power_high",
+        "conn_high",
+        "cpu_zscore",
+        "latency_zscore",
+        "api_degraded"
+      ],
+      "evidence": {
+        "cpu_usage_max": 98.0,
+        "memory_usage_max": 88.0,
+        "latency_ms_max": 380.0,
+        "disk_usage_max": 90.0,
+        "io_wait_max": 13.0,
+        "error_rate_max": 0.13,
+        "temperature_celsius_max": 88.0,
+        "power_consumption_watts_max": 382.0,
+        "active_connections_max": 130.0
+      },
+      "probable_cause": "Saturation simultanée de plusieurs ressources (CPU, mémoire, latence, disque, température), signature d'un nœud applicatif sous-dimensionné face à un pic de charge ; cascade de retries amplifiant la pression CPU.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Activer l'autoscaling horizontal sur le tier applicatif (HPA seuil CPU 70%, mémoire 75%)",
+          "rationale": "Toutes les métriques saturent simultanément, signature d'un plafond mono-nœud",
+          "expected_impact": "Éliminer >90% des pics de surcharge similaires"
+        },
+        {
+          "priority": "P2",
+          "action": "Investiguer le throttling thermique (température au-dessus de 80°C observée)",
+          "rationale": "Au-delà de 80°C la fréquence CPU est silencieusement réduite, aggravant la latence",
+          "expected_impact": "Stabiliser la latence p95"
+        }
+      ]
+    },
+    {
+      "id": "INC-008",
+      "incident_class": "overload_spike",
+      "severity": "critical",
+      "start": "2023-10-02T08:00:00Z",
+      "end": "2023-10-02T08:00:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "cpu_high",
+        "mem_high",
+        "latency_high",
+        "disk_high",
+        "iowait_high",
+        "error_high",
+        "temp_high",
+        "power_high",
+        "conn_high",
+        "api_degraded"
+      ],
+      "evidence": {
+        "cpu_usage_max": 97.0,
+        "memory_usage_max": 91.0,
+        "latency_ms_max": 355.0,
+        "disk_usage_max": 89.0,
+        "io_wait_max": 11.0,
+        "error_rate_max": 0.12,
+        "temperature_celsius_max": 85.0,
+        "power_consumption_watts_max": 379.0,
+        "active_connections_max": 133.0
+      },
+      "probable_cause": "Saturation simultanée de plusieurs ressources (CPU, mémoire, latence, disque, température), signature d'un nœud applicatif sous-dimensionné face à un pic de charge ; cascade de retries amplifiant la pression CPU.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Activer l'autoscaling horizontal sur le tier applicatif (HPA seuil CPU 70%, mémoire 75%)",
+          "rationale": "Toutes les métriques saturent simultanément, signature d'un plafond mono-nœud",
+          "expected_impact": "Éliminer >90% des pics de surcharge similaires"
+        },
+        {
+          "priority": "P2",
+          "action": "Investiguer le throttling thermique (température au-dessus de 80°C observée)",
+          "rationale": "Au-delà de 80°C la fréquence CPU est silencieusement réduite, aggravant la latence",
+          "expected_impact": "Stabiliser la latence p95"
+        }
+      ]
+    },
+    {
+      "id": "INC-006",
+      "incident_class": "overload_spike",
+      "severity": "critical",
+      "start": "2023-10-02T03:00:00Z",
+      "end": "2023-10-02T03:00:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "cpu_high",
+        "mem_high",
+        "latency_high",
+        "disk_high",
+        "iowait_high",
+        "error_high",
+        "temp_high",
+        "power_high",
+        "conn_high",
+        "latency_zscore",
+        "api_degraded"
+      ],
+      "evidence": {
+        "cpu_usage_max": 93.0,
+        "memory_usage_max": 87.0,
+        "latency_ms_max": 369.0,
+        "disk_usage_max": 88.0,
+        "io_wait_max": 13.0,
+        "error_rate_max": 0.12,
+        "temperature_celsius_max": 88.0,
+        "power_consumption_watts_max": 370.0,
+        "active_connections_max": 129.0
+      },
+      "probable_cause": "Saturation simultanée de plusieurs ressources (CPU, mémoire, latence, disque, température), signature d'un nœud applicatif sous-dimensionné face à un pic de charge ; cascade de retries amplifiant la pression CPU.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Activer l'autoscaling horizontal sur le tier applicatif (HPA seuil CPU 70%, mémoire 75%)",
+          "rationale": "Toutes les métriques saturent simultanément, signature d'un plafond mono-nœud",
+          "expected_impact": "Éliminer >90% des pics de surcharge similaires"
+        },
+        {
+          "priority": "P2",
+          "action": "Investiguer le throttling thermique (température au-dessus de 80°C observée)",
+          "rationale": "Au-delà de 80°C la fréquence CPU est silencieusement réduite, aggravant la latence",
+          "expected_impact": "Stabiliser la latence p95"
+        }
+      ]
+    },
+    {
+      "id": "INC-001",
+      "incident_class": "overload_spike",
+      "severity": "critical",
+      "start": "2023-10-01T12:00:00Z",
+      "end": "2023-10-01T12:00:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "cpu_high",
+        "mem_high",
+        "latency_high",
+        "disk_high",
+        "iowait_high",
+        "error_high",
+        "temp_high",
+        "power_high",
+        "conn_high",
+        "api_degraded"
+      ],
+      "evidence": {
+        "cpu_usage_max": 93.0,
+        "memory_usage_max": 86.0,
+        "latency_ms_max": 334.0,
+        "disk_usage_max": 89.0,
+        "io_wait_max": 12.0,
+        "error_rate_max": 0.12,
+        "temperature_celsius_max": 84.0,
+        "power_consumption_watts_max": 356.0,
+        "active_connections_max": 126.0
+      },
+      "probable_cause": "Saturation simultanée de plusieurs ressources (CPU, mémoire, latence, disque, température), signature d'un nœud applicatif sous-dimensionné face à un pic de charge ; cascade de retries amplifiant la pression CPU.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Activer l'autoscaling horizontal sur le tier applicatif (HPA seuil CPU 70%, mémoire 75%)",
+          "rationale": "Toutes les métriques saturent simultanément, signature d'un plafond mono-nœud",
+          "expected_impact": "Éliminer >90% des pics de surcharge similaires"
+        },
+        {
+          "priority": "P2",
+          "action": "Investiguer le throttling thermique (température au-dessus de 80°C observée)",
+          "rationale": "Au-delà de 80°C la fréquence CPU est silencieusement réduite, aggravant la latence",
+          "expected_impact": "Stabiliser la latence p95"
+        }
+      ]
+    },
+    {
+      "id": "INC-074",
+      "incident_class": "gateway_cache_degradation",
+      "severity": "high",
+      "start": "2023-10-08T15:00:00Z",
+      "end": "2023-10-08T17:30:00Z",
+      "duration_minutes": 180,
+      "slot_count": 6,
+      "triggered_rules": [
+        "api_degraded",
+        "cache_degraded"
+      ],
+      "evidence": {
+        "cpu_usage_max": 78.0,
+        "memory_usage_max": 76.0,
+        "latency_ms_max": 239.0,
+        "disk_usage_max": 78.0,
+        "io_wait_max": 6.0,
+        "error_rate_max": 0.04,
+        "temperature_celsius_max": 73.0,
+        "power_consumption_watts_max": 294.0,
+        "active_connections_max": 72.0
+      },
+      "probable_cause": "Passerelle API et cache dégradés simultanément avec une charge CPU nominale : probable tempête d'éviction du cache provoquant des miss en cascade que la passerelle ne peut pas absorber.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Augmenter la capacité du cluster cache (nœuds supplémentaires, plus de mémoire)",
+          "rationale": "Cache dégradé soutenu = signal en amont de la dégradation passerelle",
+          "expected_impact": "Réduire de moitié les fenêtres de dégradation"
+        },
+        {
+          "priority": "P2",
+          "action": "Activer un warming du cache + stratégie stale-while-revalidate",
+          "rationale": "Atténue l'effet falaise des éviction storms",
+          "expected_impact": null
+        }
+      ]
+    },
+    {
+      "id": "INC-002",
+      "incident_class": "gateway_cache_degradation",
+      "severity": "high",
+      "start": "2023-10-01T15:00:00Z",
+      "end": "2023-10-01T17:30:00Z",
+      "duration_minutes": 180,
+      "slot_count": 6,
+      "triggered_rules": [
+        "api_degraded",
+        "cache_degraded"
+      ],
+      "evidence": {
+        "cpu_usage_max": 76.0,
+        "memory_usage_max": 79.0,
+        "latency_ms_max": 232.0,
+        "disk_usage_max": 77.0,
+        "io_wait_max": 6.0,
+        "error_rate_max": 0.04,
+        "temperature_celsius_max": 73.0,
+        "power_consumption_watts_max": 291.0,
+        "active_connections_max": 73.0
+      },
+      "probable_cause": "Passerelle API et cache dégradés simultanément avec une charge CPU nominale : probable tempête d'éviction du cache provoquant des miss en cascade que la passerelle ne peut pas absorber.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Augmenter la capacité du cluster cache (nœuds supplémentaires, plus de mémoire)",
+          "rationale": "Cache dégradé soutenu = signal en amont de la dégradation passerelle",
+          "expected_impact": "Réduire de moitié les fenêtres de dégradation"
+        },
+        {
+          "priority": "P2",
+          "action": "Activer un warming du cache + stratégie stale-while-revalidate",
+          "rationale": "Atténue l'effet falaise des éviction storms",
+          "expected_impact": null
+        }
+      ]
+    },
+    {
+      "id": "INC-093",
+      "incident_class": "mixed",
+      "severity": "medium",
+      "start": "2023-10-10T13:00:00Z",
+      "end": "2023-10-10T13:30:00Z",
+      "duration_minutes": 60,
+      "slot_count": 2,
+      "triggered_rules": [
+        "db_offline",
+        "cache_degraded"
+      ],
+      "evidence": {
+        "cpu_usage_max": 71.0,
+        "memory_usage_max": 69.0,
+        "latency_ms_max": 201.0,
+        "disk_usage_max": 72.0,
+        "io_wait_max": 4.0,
+        "error_rate_max": 0.05,
+        "temperature_celsius_max": 62.0,
+        "power_consumption_watts_max": 280.0,
+        "active_connections_max": 60.0
+      },
+      "probable_cause": "Combinaison de symptômes qui ne rentre pas dans un patron unique ; voir les règles déclenchées pour le détail.",
+      "recommendations": [
+        {
+          "priority": "P2",
+          "action": "Corréler manuellement les règles déclenchées avec les logs applicatifs",
+          "rationale": "Pattern hétérogène nécessitant une investigation contextuelle",
+          "expected_impact": null
+        }
+      ]
+    },
+    {
+      "id": "INC-087",
+      "incident_class": "mixed",
+      "severity": "medium",
+      "start": "2023-10-09T22:30:00Z",
+      "end": "2023-10-09T23:00:00Z",
+      "duration_minutes": 60,
+      "slot_count": 2,
+      "triggered_rules": [
+        "cache_degraded",
+        "db_offline"
+      ],
+      "evidence": {
+        "cpu_usage_max": 68.0,
+        "memory_usage_max": 67.0,
+        "latency_ms_max": 215.0,
+        "disk_usage_max": 68.0,
+        "io_wait_max": 6.0,
+        "error_rate_max": 0.05,
+        "temperature_celsius_max": 67.0,
+        "power_consumption_watts_max": 262.0,
+        "active_connections_max": 59.0
+      },
+      "probable_cause": "Combinaison de symptômes qui ne rentre pas dans un patron unique ; voir les règles déclenchées pour le détail.",
+      "recommendations": [
+        {
+          "priority": "P2",
+          "action": "Corréler manuellement les règles déclenchées avec les logs applicatifs",
+          "rationale": "Pattern hétérogène nécessitant une investigation contextuelle",
+          "expected_impact": null
+        }
+      ]
+    },
+    {
+      "id": "INC-049",
+      "incident_class": "mixed",
+      "severity": "medium",
+      "start": "2023-10-06T04:00:00Z",
+      "end": "2023-10-06T04:30:00Z",
+      "duration_minutes": 60,
+      "slot_count": 2,
+      "triggered_rules": [
+        "db_offline",
+        "cache_degraded"
+      ],
+      "evidence": {
+        "cpu_usage_max": 73.0,
+        "memory_usage_max": 71.0,
+        "latency_ms_max": 200.0,
+        "disk_usage_max": 67.0,
+        "io_wait_max": 5.0,
+        "error_rate_max": 0.05,
+        "temperature_celsius_max": 63.0,
+        "power_consumption_watts_max": 283.0,
+        "active_connections_max": 58.0
+      },
+      "probable_cause": "Combinaison de symptômes qui ne rentre pas dans un patron unique ; voir les règles déclenchées pour le détail.",
+      "recommendations": [
+        {
+          "priority": "P2",
+          "action": "Corréler manuellement les règles déclenchées avec les logs applicatifs",
+          "rationale": "Pattern hétérogène nécessitant une investigation contextuelle",
+          "expected_impact": null
+        }
+      ]
+    },
+    {
+      "id": "INC-043",
+      "incident_class": "mixed",
+      "severity": "medium",
+      "start": "2023-10-05T13:30:00Z",
+      "end": "2023-10-05T14:00:00Z",
+      "duration_minutes": 60,
+      "slot_count": 2,
+      "triggered_rules": [
+        "cache_degraded",
+        "db_offline"
+      ],
+      "evidence": {
+        "cpu_usage_max": 70.0,
+        "memory_usage_max": 73.0,
+        "latency_ms_max": 188.0,
+        "disk_usage_max": 70.0,
+        "io_wait_max": 5.0,
+        "error_rate_max": 0.05,
+        "temperature_celsius_max": 68.0,
+        "power_consumption_watts_max": 273.0,
+        "active_connections_max": 61.0
+      },
+      "probable_cause": "Combinaison de symptômes qui ne rentre pas dans un patron unique ; voir les règles déclenchées pour le détail.",
+      "recommendations": [
+        {
+          "priority": "P2",
+          "action": "Corréler manuellement les règles déclenchées avec les logs applicatifs",
+          "rationale": "Pattern hétérogène nécessitant une investigation contextuelle",
+          "expected_impact": null
+        }
+      ]
+    },
+    {
+      "id": "INC-003",
+      "incident_class": "mixed",
+      "severity": "medium",
+      "start": "2023-10-01T19:00:00Z",
+      "end": "2023-10-01T19:30:00Z",
+      "duration_minutes": 60,
+      "slot_count": 2,
+      "triggered_rules": [
+        "db_offline",
+        "cache_degraded"
+      ],
+      "evidence": {
+        "cpu_usage_max": 67.0,
+        "memory_usage_max": 67.0,
+        "latency_ms_max": 198.0,
+        "disk_usage_max": 72.0,
+        "io_wait_max": 5.0,
+        "error_rate_max": 0.05,
+        "temperature_celsius_max": 65.0,
+        "power_consumption_watts_max": 260.0,
+        "active_connections_max": 58.0
+      },
+      "probable_cause": "Combinaison de symptômes qui ne rentre pas dans un patron unique ; voir les règles déclenchées pour le détail.",
+      "recommendations": [
+        {
+          "priority": "P2",
+          "action": "Corréler manuellement les règles déclenchées avec les logs applicatifs",
+          "rationale": "Pattern hétérogène nécessitant une investigation contextuelle",
+          "expected_impact": null
+        }
+      ]
+    },
+    {
+      "id": "INC-107",
+      "incident_class": "db_outage",
+      "severity": "medium",
+      "start": "2023-10-11T20:30:00Z",
+      "end": "2023-10-11T20:30:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "db_offline"
+      ],
+      "evidence": {
+        "cpu_usage_max": 57.0,
+        "memory_usage_max": 63.0,
+        "latency_ms_max": 135.0,
+        "disk_usage_max": 63.0,
+        "io_wait_max": 2.0,
+        "error_rate_max": 0.02,
+        "temperature_celsius_max": 62.0,
+        "power_consumption_watts_max": 247.0,
+        "active_connections_max": 52.0
+      },
+      "probable_cause": "Base de données offline alors que la charge applicative reste nominale : probable problème de connectivité, d'épuisement du pool de connexions, ou d'absence de bascule HA automatique.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Déployer la base de données en mode HA avec bascule automatique",
+          "rationale": "Outages non corrélés à la charge — fragilité d'infrastructure, pas de capacité",
+          "expected_impact": "Réduire l'indisponibilité DB sous le seuil 99.9%"
+        },
+        {
+          "priority": "P2",
+          "action": "Ajouter du monitoring + alerting sur la saturation du pool de connexions",
+          "rationale": "L'épuisement du pool est la cause #1 de faux 'DB offline'",
+          "expected_impact": null
+        }
+      ]
+    },
+    {
+      "id": "INC-106",
+      "incident_class": "mixed",
+      "severity": "medium",
+      "start": "2023-10-11T19:30:00Z",
+      "end": "2023-10-11T19:30:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "cache_degraded"
+      ],
+      "evidence": {
+        "cpu_usage_max": 72.0,
+        "memory_usage_max": 67.0,
+        "latency_ms_max": 190.0,
+        "disk_usage_max": 67.0,
+        "io_wait_max": 4.0,
+        "error_rate_max": 0.05,
+        "temperature_celsius_max": 64.0,
+        "power_consumption_watts_max": 283.0,
+        "active_connections_max": 60.0
+      },
+      "probable_cause": "Combinaison de symptômes qui ne rentre pas dans un patron unique ; voir les règles déclenchées pour le détail.",
+      "recommendations": [
+        {
+          "priority": "P2",
+          "action": "Corréler manuellement les règles déclenchées avec les logs applicatifs",
+          "rationale": "Pattern hétérogène nécessitant une investigation contextuelle",
+          "expected_impact": null
+        }
+      ]
+    },
+    {
+      "id": "INC-104",
+      "incident_class": "db_outage",
+      "severity": "medium",
+      "start": "2023-10-11T13:30:00Z",
+      "end": "2023-10-11T13:30:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "db_offline"
+      ],
+      "evidence": {
+        "cpu_usage_max": 57.0,
+        "memory_usage_max": 62.0,
+        "latency_ms_max": 114.0,
+        "disk_usage_max": 58.0,
+        "io_wait_max": 3.0,
+        "error_rate_max": 0.02,
+        "temperature_celsius_max": 62.0,
+        "power_consumption_watts_max": 250.0,
+        "active_connections_max": 49.0
+      },
+      "probable_cause": "Base de données offline alors que la charge applicative reste nominale : probable problème de connectivité, d'épuisement du pool de connexions, ou d'absence de bascule HA automatique.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Déployer la base de données en mode HA avec bascule automatique",
+          "rationale": "Outages non corrélés à la charge — fragilité d'infrastructure, pas de capacité",
+          "expected_impact": "Réduire l'indisponibilité DB sous le seuil 99.9%"
+        },
+        {
+          "priority": "P2",
+          "action": "Ajouter du monitoring + alerting sur la saturation du pool de connexions",
+          "rationale": "L'épuisement du pool est la cause #1 de faux 'DB offline'",
+          "expected_impact": null
+        }
+      ]
+    },
+    {
+      "id": "INC-102",
+      "incident_class": "db_outage",
+      "severity": "medium",
+      "start": "2023-10-11T10:00:00Z",
+      "end": "2023-10-11T10:00:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "db_offline"
+      ],
+      "evidence": {
+        "cpu_usage_max": 62.0,
+        "memory_usage_max": 64.0,
+        "latency_ms_max": 124.0,
+        "disk_usage_max": 61.0,
+        "io_wait_max": 2.0,
+        "error_rate_max": 0.02,
+        "temperature_celsius_max": 59.0,
+        "power_consumption_watts_max": 261.0,
+        "active_connections_max": 52.0
+      },
+      "probable_cause": "Base de données offline alors que la charge applicative reste nominale : probable problème de connectivité, d'épuisement du pool de connexions, ou d'absence de bascule HA automatique.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Déployer la base de données en mode HA avec bascule automatique",
+          "rationale": "Outages non corrélés à la charge — fragilité d'infrastructure, pas de capacité",
+          "expected_impact": "Réduire l'indisponibilité DB sous le seuil 99.9%"
+        },
+        {
+          "priority": "P2",
+          "action": "Ajouter du monitoring + alerting sur la saturation du pool de connexions",
+          "rationale": "L'épuisement du pool est la cause #1 de faux 'DB offline'",
+          "expected_impact": null
+        }
+      ]
+    },
+    {
+      "id": "INC-100",
+      "incident_class": "mixed",
+      "severity": "medium",
+      "start": "2023-10-11T04:30:00Z",
+      "end": "2023-10-11T04:30:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "cache_degraded"
+      ],
+      "evidence": {
+        "cpu_usage_max": 67.0,
+        "memory_usage_max": 71.0,
+        "latency_ms_max": 199.0,
+        "disk_usage_max": 67.0,
+        "io_wait_max": 6.0,
+        "error_rate_max": 0.05,
+        "temperature_celsius_max": 62.0,
+        "power_consumption_watts_max": 273.0,
+        "active_connections_max": 62.0
+      },
+      "probable_cause": "Combinaison de symptômes qui ne rentre pas dans un patron unique ; voir les règles déclenchées pour le détail.",
+      "recommendations": [
+        {
+          "priority": "P2",
+          "action": "Corréler manuellement les règles déclenchées avec les logs applicatifs",
+          "rationale": "Pattern hétérogène nécessitant une investigation contextuelle",
+          "expected_impact": null
+        }
+      ]
+    },
+    {
+      "id": "INC-099",
+      "incident_class": "db_outage",
+      "severity": "medium",
+      "start": "2023-10-11T03:00:00Z",
+      "end": "2023-10-11T03:00:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "db_offline"
+      ],
+      "evidence": {
+        "cpu_usage_max": 59.0,
+        "memory_usage_max": 65.0,
+        "latency_ms_max": 128.0,
+        "disk_usage_max": 63.0,
+        "io_wait_max": 3.0,
+        "error_rate_max": 0.02,
+        "temperature_celsius_max": 61.0,
+        "power_consumption_watts_max": 259.0,
+        "active_connections_max": 52.0
+      },
+      "probable_cause": "Base de données offline alors que la charge applicative reste nominale : probable problème de connectivité, d'épuisement du pool de connexions, ou d'absence de bascule HA automatique.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Déployer la base de données en mode HA avec bascule automatique",
+          "rationale": "Outages non corrélés à la charge — fragilité d'infrastructure, pas de capacité",
+          "expected_impact": "Réduire l'indisponibilité DB sous le seuil 99.9%"
+        },
+        {
+          "priority": "P2",
+          "action": "Ajouter du monitoring + alerting sur la saturation du pool de connexions",
+          "rationale": "L'épuisement du pool est la cause #1 de faux 'DB offline'",
+          "expected_impact": null
+        }
+      ]
+    },
+    {
+      "id": "INC-097",
+      "incident_class": "db_outage",
+      "severity": "medium",
+      "start": "2023-10-10T23:30:00Z",
+      "end": "2023-10-10T23:30:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "db_offline"
+      ],
+      "evidence": {
+        "cpu_usage_max": 59.0,
+        "memory_usage_max": 63.0,
+        "latency_ms_max": 113.0,
+        "disk_usage_max": 62.0,
+        "io_wait_max": 3.0,
+        "error_rate_max": 0.02,
+        "temperature_celsius_max": 58.0,
+        "power_consumption_watts_max": 248.0,
+        "active_connections_max": 52.0
+      },
+      "probable_cause": "Base de données offline alors que la charge applicative reste nominale : probable problème de connectivité, d'épuisement du pool de connexions, ou d'absence de bascule HA automatique.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Déployer la base de données en mode HA avec bascule automatique",
+          "rationale": "Outages non corrélés à la charge — fragilité d'infrastructure, pas de capacité",
+          "expected_impact": "Réduire l'indisponibilité DB sous le seuil 99.9%"
+        },
+        {
+          "priority": "P2",
+          "action": "Ajouter du monitoring + alerting sur la saturation du pool de connexions",
+          "rationale": "L'épuisement du pool est la cause #1 de faux 'DB offline'",
+          "expected_impact": null
+        }
+      ]
+    },
+    {
+      "id": "INC-095",
+      "incident_class": "db_outage",
+      "severity": "medium",
+      "start": "2023-10-10T20:00:00Z",
+      "end": "2023-10-10T20:00:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "db_offline"
+      ],
+      "evidence": {
+        "cpu_usage_max": 62.0,
+        "memory_usage_max": 68.0,
+        "latency_ms_max": 121.0,
+        "disk_usage_max": 62.0,
+        "io_wait_max": 3.0,
+        "error_rate_max": 0.02,
+        "temperature_celsius_max": 62.0,
+        "power_consumption_watts_max": 249.0,
+        "active_connections_max": 52.0
+      },
+      "probable_cause": "Base de données offline alors que la charge applicative reste nominale : probable problème de connectivité, d'épuisement du pool de connexions, ou d'absence de bascule HA automatique.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Déployer la base de données en mode HA avec bascule automatique",
+          "rationale": "Outages non corrélés à la charge — fragilité d'infrastructure, pas de capacité",
+          "expected_impact": "Réduire l'indisponibilité DB sous le seuil 99.9%"
+        },
+        {
+          "priority": "P2",
+          "action": "Ajouter du monitoring + alerting sur la saturation du pool de connexions",
+          "rationale": "L'épuisement du pool est la cause #1 de faux 'DB offline'",
+          "expected_impact": null
+        }
+      ]
+    },
+    {
+      "id": "INC-091",
+      "incident_class": "db_outage",
+      "severity": "medium",
+      "start": "2023-10-10T09:30:00Z",
+      "end": "2023-10-10T09:30:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "db_offline"
+      ],
+      "evidence": {
+        "cpu_usage_max": 61.0,
+        "memory_usage_max": 67.0,
+        "latency_ms_max": 115.0,
+        "disk_usage_max": 58.0,
+        "io_wait_max": 3.0,
+        "error_rate_max": 0.02,
+        "temperature_celsius_max": 59.0,
+        "power_consumption_watts_max": 257.0,
+        "active_connections_max": 48.0
+      },
+      "probable_cause": "Base de données offline alors que la charge applicative reste nominale : probable problème de connectivité, d'épuisement du pool de connexions, ou d'absence de bascule HA automatique.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Déployer la base de données en mode HA avec bascule automatique",
+          "rationale": "Outages non corrélés à la charge — fragilité d'infrastructure, pas de capacité",
+          "expected_impact": "Réduire l'indisponibilité DB sous le seuil 99.9%"
+        },
+        {
+          "priority": "P2",
+          "action": "Ajouter du monitoring + alerting sur la saturation du pool de connexions",
+          "rationale": "L'épuisement du pool est la cause #1 de faux 'DB offline'",
+          "expected_impact": null
+        }
+      ]
+    },
+    {
+      "id": "INC-089",
+      "incident_class": "db_outage",
+      "severity": "medium",
+      "start": "2023-10-10T02:30:00Z",
+      "end": "2023-10-10T02:30:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "db_offline"
+      ],
+      "evidence": {
+        "cpu_usage_max": 60.0,
+        "memory_usage_max": 67.0,
+        "latency_ms_max": 133.0,
+        "disk_usage_max": 61.0,
+        "io_wait_max": 3.0,
+        "error_rate_max": 0.02,
+        "temperature_celsius_max": 57.0,
+        "power_consumption_watts_max": 251.0,
+        "active_connections_max": 50.0
+      },
+      "probable_cause": "Base de données offline alors que la charge applicative reste nominale : probable problème de connectivité, d'épuisement du pool de connexions, ou d'absence de bascule HA automatique.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Déployer la base de données en mode HA avec bascule automatique",
+          "rationale": "Outages non corrélés à la charge — fragilité d'infrastructure, pas de capacité",
+          "expected_impact": "Réduire l'indisponibilité DB sous le seuil 99.9%"
+        },
+        {
+          "priority": "P2",
+          "action": "Ajouter du monitoring + alerting sur la saturation du pool de connexions",
+          "rationale": "L'épuisement du pool est la cause #1 de faux 'DB offline'",
+          "expected_impact": null
+        }
+      ]
+    },
+    {
+      "id": "INC-085",
+      "incident_class": "db_outage",
+      "severity": "medium",
+      "start": "2023-10-09T16:00:00Z",
+      "end": "2023-10-09T16:00:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "db_offline"
+      ],
+      "evidence": {
+        "cpu_usage_max": 57.0,
+        "memory_usage_max": 63.0,
+        "latency_ms_max": 123.0,
+        "disk_usage_max": 57.0,
+        "io_wait_max": 3.0,
+        "error_rate_max": 0.02,
+        "temperature_celsius_max": 59.0,
+        "power_consumption_watts_max": 238.0,
+        "active_connections_max": 48.0
+      },
+      "probable_cause": "Base de données offline alors que la charge applicative reste nominale : probable problème de connectivité, d'épuisement du pool de connexions, ou d'absence de bascule HA automatique.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Déployer la base de données en mode HA avec bascule automatique",
+          "rationale": "Outages non corrélés à la charge — fragilité d'infrastructure, pas de capacité",
+          "expected_impact": "Réduire l'indisponibilité DB sous le seuil 99.9%"
+        },
+        {
+          "priority": "P2",
+          "action": "Ajouter du monitoring + alerting sur la saturation du pool de connexions",
+          "rationale": "L'épuisement du pool est la cause #1 de faux 'DB offline'",
+          "expected_impact": null
+        }
+      ]
+    },
+    {
+      "id": "INC-083",
+      "incident_class": "db_outage",
+      "severity": "medium",
+      "start": "2023-10-09T12:30:00Z",
+      "end": "2023-10-09T12:30:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "db_offline"
+      ],
+      "evidence": {
+        "cpu_usage_max": 59.0,
+        "memory_usage_max": 64.0,
+        "latency_ms_max": 137.0,
+        "disk_usage_max": 63.0,
+        "io_wait_max": 3.0,
+        "error_rate_max": 0.02,
+        "temperature_celsius_max": 59.0,
+        "power_consumption_watts_max": 245.0,
+        "active_connections_max": 52.0
+      },
+      "probable_cause": "Base de données offline alors que la charge applicative reste nominale : probable problème de connectivité, d'épuisement du pool de connexions, ou d'absence de bascule HA automatique.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Déployer la base de données en mode HA avec bascule automatique",
+          "rationale": "Outages non corrélés à la charge — fragilité d'infrastructure, pas de capacité",
+          "expected_impact": "Réduire l'indisponibilité DB sous le seuil 99.9%"
+        },
+        {
+          "priority": "P2",
+          "action": "Ajouter du monitoring + alerting sur la saturation du pool de connexions",
+          "rationale": "L'épuisement du pool est la cause #1 de faux 'DB offline'",
+          "expected_impact": null
+        }
+      ]
+    },
+    {
+      "id": "INC-081",
+      "incident_class": "db_outage",
+      "severity": "medium",
+      "start": "2023-10-09T09:00:00Z",
+      "end": "2023-10-09T09:00:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "db_offline"
+      ],
+      "evidence": {
+        "cpu_usage_max": 62.0,
+        "memory_usage_max": 65.0,
+        "latency_ms_max": 124.0,
+        "disk_usage_max": 63.0,
+        "io_wait_max": 2.0,
+        "error_rate_max": 0.02,
+        "temperature_celsius_max": 60.0,
+        "power_consumption_watts_max": 249.0,
+        "active_connections_max": 50.0
+      },
+      "probable_cause": "Base de données offline alors que la charge applicative reste nominale : probable problème de connectivité, d'épuisement du pool de connexions, ou d'absence de bascule HA automatique.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Déployer la base de données en mode HA avec bascule automatique",
+          "rationale": "Outages non corrélés à la charge — fragilité d'infrastructure, pas de capacité",
+          "expected_impact": "Réduire l'indisponibilité DB sous le seuil 99.9%"
+        },
+        {
+          "priority": "P2",
+          "action": "Ajouter du monitoring + alerting sur la saturation du pool de connexions",
+          "rationale": "L'épuisement du pool est la cause #1 de faux 'DB offline'",
+          "expected_impact": null
+        }
+      ]
+    },
+    {
+      "id": "INC-080",
+      "incident_class": "mixed",
+      "severity": "medium",
+      "start": "2023-10-09T07:30:00Z",
+      "end": "2023-10-09T07:30:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "cache_degraded"
+      ],
+      "evidence": {
+        "cpu_usage_max": 69.0,
+        "memory_usage_max": 68.0,
+        "latency_ms_max": 214.0,
+        "disk_usage_max": 70.0,
+        "io_wait_max": 4.0,
+        "error_rate_max": 0.05,
+        "temperature_celsius_max": 63.0,
+        "power_consumption_watts_max": 260.0,
+        "active_connections_max": 59.0
+      },
+      "probable_cause": "Combinaison de symptômes qui ne rentre pas dans un patron unique ; voir les règles déclenchées pour le détail.",
+      "recommendations": [
+        {
+          "priority": "P2",
+          "action": "Corréler manuellement les règles déclenchées avec les logs applicatifs",
+          "rationale": "Pattern hétérogène nécessitant une investigation contextuelle",
+          "expected_impact": null
+        }
+      ]
+    },
+    {
+      "id": "INC-078",
+      "incident_class": "db_outage",
+      "severity": "medium",
+      "start": "2023-10-09T02:00:00Z",
+      "end": "2023-10-09T02:00:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "db_offline"
+      ],
+      "evidence": {
+        "cpu_usage_max": 60.0,
+        "memory_usage_max": 67.0,
+        "latency_ms_max": 122.0,
+        "disk_usage_max": 61.0,
+        "io_wait_max": 3.0,
+        "error_rate_max": 0.02,
+        "temperature_celsius_max": 61.0,
+        "power_consumption_watts_max": 245.0,
+        "active_connections_max": 50.0
+      },
+      "probable_cause": "Base de données offline alors que la charge applicative reste nominale : probable problème de connectivité, d'épuisement du pool de connexions, ou d'absence de bascule HA automatique.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Déployer la base de données en mode HA avec bascule automatique",
+          "rationale": "Outages non corrélés à la charge — fragilité d'infrastructure, pas de capacité",
+          "expected_impact": "Réduire l'indisponibilité DB sous le seuil 99.9%"
+        },
+        {
+          "priority": "P2",
+          "action": "Ajouter du monitoring + alerting sur la saturation du pool de connexions",
+          "rationale": "L'épuisement du pool est la cause #1 de faux 'DB offline'",
+          "expected_impact": null
+        }
+      ]
+    },
+    {
+      "id": "INC-076",
+      "incident_class": "db_outage",
+      "severity": "medium",
+      "start": "2023-10-08T22:30:00Z",
+      "end": "2023-10-08T22:30:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "db_offline"
+      ],
+      "evidence": {
+        "cpu_usage_max": 60.0,
+        "memory_usage_max": 62.0,
+        "latency_ms_max": 126.0,
+        "disk_usage_max": 59.0,
+        "io_wait_max": 3.0,
+        "error_rate_max": 0.02,
+        "temperature_celsius_max": 59.0,
+        "power_consumption_watts_max": 261.0,
+        "active_connections_max": 52.0
+      },
+      "probable_cause": "Base de données offline alors que la charge applicative reste nominale : probable problème de connectivité, d'épuisement du pool de connexions, ou d'absence de bascule HA automatique.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Déployer la base de données en mode HA avec bascule automatique",
+          "rationale": "Outages non corrélés à la charge — fragilité d'infrastructure, pas de capacité",
+          "expected_impact": "Réduire l'indisponibilité DB sous le seuil 99.9%"
+        },
+        {
+          "priority": "P2",
+          "action": "Ajouter du monitoring + alerting sur la saturation du pool de connexions",
+          "rationale": "L'épuisement du pool est la cause #1 de faux 'DB offline'",
+          "expected_impact": null
+        }
+      ]
+    },
+    {
+      "id": "INC-072",
+      "incident_class": "db_outage",
+      "severity": "medium",
+      "start": "2023-10-08T12:00:00Z",
+      "end": "2023-10-08T12:00:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "db_offline"
+      ],
+      "evidence": {
+        "cpu_usage_max": 60.0,
+        "memory_usage_max": 66.0,
+        "latency_ms_max": 119.0,
+        "disk_usage_max": 63.0,
+        "io_wait_max": 3.0,
+        "error_rate_max": 0.02,
+        "temperature_celsius_max": 59.0,
+        "power_consumption_watts_max": 248.0,
+        "active_connections_max": 48.0
+      },
+      "probable_cause": "Base de données offline alors que la charge applicative reste nominale : probable problème de connectivité, d'épuisement du pool de connexions, ou d'absence de bascule HA automatique.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Déployer la base de données en mode HA avec bascule automatique",
+          "rationale": "Outages non corrélés à la charge — fragilité d'infrastructure, pas de capacité",
+          "expected_impact": "Réduire l'indisponibilité DB sous le seuil 99.9%"
+        },
+        {
+          "priority": "P2",
+          "action": "Ajouter du monitoring + alerting sur la saturation du pool de connexions",
+          "rationale": "L'épuisement du pool est la cause #1 de faux 'DB offline'",
+          "expected_impact": null
+        }
+      ]
+    },
+    {
+      "id": "INC-070",
+      "incident_class": "db_outage",
+      "severity": "medium",
+      "start": "2023-10-08T05:00:00Z",
+      "end": "2023-10-08T05:00:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "db_offline"
+      ],
+      "evidence": {
+        "cpu_usage_max": 61.0,
+        "memory_usage_max": 62.0,
+        "latency_ms_max": 115.0,
+        "disk_usage_max": 61.0,
+        "io_wait_max": 3.0,
+        "error_rate_max": 0.02,
+        "temperature_celsius_max": 61.0,
+        "power_consumption_watts_max": 241.0,
+        "active_connections_max": 48.0
+      },
+      "probable_cause": "Base de données offline alors que la charge applicative reste nominale : probable problème de connectivité, d'épuisement du pool de connexions, ou d'absence de bascule HA automatique.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Déployer la base de données en mode HA avec bascule automatique",
+          "rationale": "Outages non corrélés à la charge — fragilité d'infrastructure, pas de capacité",
+          "expected_impact": "Réduire l'indisponibilité DB sous le seuil 99.9%"
+        },
+        {
+          "priority": "P2",
+          "action": "Ajouter du monitoring + alerting sur la saturation du pool de connexions",
+          "rationale": "L'épuisement du pool est la cause #1 de faux 'DB offline'",
+          "expected_impact": null
+        }
+      ]
+    },
+    {
+      "id": "INC-068",
+      "incident_class": "mixed",
+      "severity": "medium",
+      "start": "2023-10-08T01:30:00Z",
+      "end": "2023-10-08T01:30:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "cache_degraded"
+      ],
+      "evidence": {
+        "cpu_usage_max": 67.0,
+        "memory_usage_max": 71.0,
+        "latency_ms_max": 217.0,
+        "disk_usage_max": 68.0,
+        "io_wait_max": 5.0,
+        "error_rate_max": 0.05,
+        "temperature_celsius_max": 66.0,
+        "power_consumption_watts_max": 273.0,
+        "active_connections_max": 61.0
+      },
+      "probable_cause": "Combinaison de symptômes qui ne rentre pas dans un patron unique ; voir les règles déclenchées pour le détail.",
+      "recommendations": [
+        {
+          "priority": "P2",
+          "action": "Corréler manuellement les règles déclenchées avec les logs applicatifs",
+          "rationale": "Pattern hétérogène nécessitant une investigation contextuelle",
+          "expected_impact": null
+        }
+      ]
+    },
+    {
+      "id": "INC-066",
+      "incident_class": "db_outage",
+      "severity": "medium",
+      "start": "2023-10-07T22:00:00Z",
+      "end": "2023-10-07T22:00:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "db_offline"
+      ],
+      "evidence": {
+        "cpu_usage_max": 59.0,
+        "memory_usage_max": 64.0,
+        "latency_ms_max": 116.0,
+        "disk_usage_max": 62.0,
+        "io_wait_max": 3.0,
+        "error_rate_max": 0.02,
+        "temperature_celsius_max": 62.0,
+        "power_consumption_watts_max": 240.0,
+        "active_connections_max": 52.0
+      },
+      "probable_cause": "Base de données offline alors que la charge applicative reste nominale : probable problème de connectivité, d'épuisement du pool de connexions, ou d'absence de bascule HA automatique.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Déployer la base de données en mode HA avec bascule automatique",
+          "rationale": "Outages non corrélés à la charge — fragilité d'infrastructure, pas de capacité",
+          "expected_impact": "Réduire l'indisponibilité DB sous le seuil 99.9%"
+        },
+        {
+          "priority": "P2",
+          "action": "Ajouter du monitoring + alerting sur la saturation du pool de connexions",
+          "rationale": "L'épuisement du pool est la cause #1 de faux 'DB offline'",
+          "expected_impact": null
+        }
+      ]
+    },
+    {
+      "id": "INC-063",
+      "incident_class": "db_outage",
+      "severity": "medium",
+      "start": "2023-10-07T11:30:00Z",
+      "end": "2023-10-07T11:30:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "db_offline"
+      ],
+      "evidence": {
+        "cpu_usage_max": 62.0,
+        "memory_usage_max": 62.0,
+        "latency_ms_max": 124.0,
+        "disk_usage_max": 58.0,
+        "io_wait_max": 3.0,
+        "error_rate_max": 0.02,
+        "temperature_celsius_max": 61.0,
+        "power_consumption_watts_max": 245.0,
+        "active_connections_max": 48.0
+      },
+      "probable_cause": "Base de données offline alors que la charge applicative reste nominale : probable problème de connectivité, d'épuisement du pool de connexions, ou d'absence de bascule HA automatique.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Déployer la base de données en mode HA avec bascule automatique",
+          "rationale": "Outages non corrélés à la charge — fragilité d'infrastructure, pas de capacité",
+          "expected_impact": "Réduire l'indisponibilité DB sous le seuil 99.9%"
+        },
+        {
+          "priority": "P2",
+          "action": "Ajouter du monitoring + alerting sur la saturation du pool de connexions",
+          "rationale": "L'épuisement du pool est la cause #1 de faux 'DB offline'",
+          "expected_impact": null
+        }
+      ]
+    },
+    {
+      "id": "INC-062",
+      "incident_class": "mixed",
+      "severity": "medium",
+      "start": "2023-10-07T10:30:00Z",
+      "end": "2023-10-07T10:30:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "cache_degraded"
+      ],
+      "evidence": {
+        "cpu_usage_max": 72.0,
+        "memory_usage_max": 70.0,
+        "latency_ms_max": 192.0,
+        "disk_usage_max": 67.0,
+        "io_wait_max": 5.0,
+        "error_rate_max": 0.05,
+        "temperature_celsius_max": 65.0,
+        "power_consumption_watts_max": 275.0,
+        "active_connections_max": 60.0
+      },
+      "probable_cause": "Combinaison de symptômes qui ne rentre pas dans un patron unique ; voir les règles déclenchées pour le détail.",
+      "recommendations": [
+        {
+          "priority": "P2",
+          "action": "Corréler manuellement les règles déclenchées avec les logs applicatifs",
+          "rationale": "Pattern hétérogène nécessitant une investigation contextuelle",
+          "expected_impact": null
+        }
+      ]
+    },
+    {
+      "id": "INC-060",
+      "incident_class": "db_outage",
+      "severity": "medium",
+      "start": "2023-10-07T04:30:00Z",
+      "end": "2023-10-07T04:30:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "db_offline"
+      ],
+      "evidence": {
+        "cpu_usage_max": 62.0,
+        "memory_usage_max": 62.0,
+        "latency_ms_max": 124.0,
+        "disk_usage_max": 58.0,
+        "io_wait_max": 3.0,
+        "error_rate_max": 0.02,
+        "temperature_celsius_max": 62.0,
+        "power_consumption_watts_max": 255.0,
+        "active_connections_max": 49.0
+      },
+      "probable_cause": "Base de données offline alors que la charge applicative reste nominale : probable problème de connectivité, d'épuisement du pool de connexions, ou d'absence de bascule HA automatique.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Déployer la base de données en mode HA avec bascule automatique",
+          "rationale": "Outages non corrélés à la charge — fragilité d'infrastructure, pas de capacité",
+          "expected_impact": "Réduire l'indisponibilité DB sous le seuil 99.9%"
+        },
+        {
+          "priority": "P2",
+          "action": "Ajouter du monitoring + alerting sur la saturation du pool de connexions",
+          "rationale": "L'épuisement du pool est la cause #1 de faux 'DB offline'",
+          "expected_impact": null
+        }
+      ]
+    },
+    {
+      "id": "INC-058",
+      "incident_class": "db_outage",
+      "severity": "medium",
+      "start": "2023-10-07T01:00:00Z",
+      "end": "2023-10-07T01:00:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "db_offline"
+      ],
+      "evidence": {
+        "cpu_usage_max": 59.0,
+        "memory_usage_max": 68.0,
+        "latency_ms_max": 133.0,
+        "disk_usage_max": 58.0,
+        "io_wait_max": 3.0,
+        "error_rate_max": 0.02,
+        "temperature_celsius_max": 60.0,
+        "power_consumption_watts_max": 243.0,
+        "active_connections_max": 52.0
+      },
+      "probable_cause": "Base de données offline alors que la charge applicative reste nominale : probable problème de connectivité, d'épuisement du pool de connexions, ou d'absence de bascule HA automatique.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Déployer la base de données en mode HA avec bascule automatique",
+          "rationale": "Outages non corrélés à la charge — fragilité d'infrastructure, pas de capacité",
+          "expected_impact": "Réduire l'indisponibilité DB sous le seuil 99.9%"
+        },
+        {
+          "priority": "P2",
+          "action": "Ajouter du monitoring + alerting sur la saturation du pool de connexions",
+          "rationale": "L'épuisement du pool est la cause #1 de faux 'DB offline'",
+          "expected_impact": null
+        }
+      ]
+    },
+    {
+      "id": "INC-056",
+      "incident_class": "mixed",
+      "severity": "medium",
+      "start": "2023-10-06T19:30:00Z",
+      "end": "2023-10-06T19:30:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "cache_degraded"
+      ],
+      "evidence": {
+        "cpu_usage_max": 72.0,
+        "memory_usage_max": 67.0,
+        "latency_ms_max": 217.0,
+        "disk_usage_max": 68.0,
+        "io_wait_max": 5.0,
+        "error_rate_max": 0.05,
+        "temperature_celsius_max": 66.0,
+        "power_consumption_watts_max": 277.0,
+        "active_connections_max": 61.0
+      },
+      "probable_cause": "Combinaison de symptômes qui ne rentre pas dans un patron unique ; voir les règles déclenchées pour le détail.",
+      "recommendations": [
+        {
+          "priority": "P2",
+          "action": "Corréler manuellement les règles déclenchées avec les logs applicatifs",
+          "rationale": "Pattern hétérogène nécessitant une investigation contextuelle",
+          "expected_impact": null
+        }
+      ]
+    },
+    {
+      "id": "INC-055",
+      "incident_class": "db_outage",
+      "severity": "medium",
+      "start": "2023-10-06T18:00:00Z",
+      "end": "2023-10-06T18:00:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "db_offline"
+      ],
+      "evidence": {
+        "cpu_usage_max": 63.0,
+        "memory_usage_max": 66.0,
+        "latency_ms_max": 135.0,
+        "disk_usage_max": 58.0,
+        "io_wait_max": 3.0,
+        "error_rate_max": 0.02,
+        "temperature_celsius_max": 58.0,
+        "power_consumption_watts_max": 259.0,
+        "active_connections_max": 51.0
+      },
+      "probable_cause": "Base de données offline alors que la charge applicative reste nominale : probable problème de connectivité, d'épuisement du pool de connexions, ou d'absence de bascule HA automatique.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Déployer la base de données en mode HA avec bascule automatique",
+          "rationale": "Outages non corrélés à la charge — fragilité d'infrastructure, pas de capacité",
+          "expected_impact": "Réduire l'indisponibilité DB sous le seuil 99.9%"
+        },
+        {
+          "priority": "P2",
+          "action": "Ajouter du monitoring + alerting sur la saturation du pool de connexions",
+          "rationale": "L'épuisement du pool est la cause #1 de faux 'DB offline'",
+          "expected_impact": null
+        }
+      ]
+    },
+    {
+      "id": "INC-053",
+      "incident_class": "db_outage",
+      "severity": "medium",
+      "start": "2023-10-06T14:30:00Z",
+      "end": "2023-10-06T14:30:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "db_offline"
+      ],
+      "evidence": {
+        "cpu_usage_max": 60.0,
+        "memory_usage_max": 67.0,
+        "latency_ms_max": 128.0,
+        "disk_usage_max": 63.0,
+        "io_wait_max": 3.0,
+        "error_rate_max": 0.02,
+        "temperature_celsius_max": 61.0,
+        "power_consumption_watts_max": 255.0,
+        "active_connections_max": 52.0
+      },
+      "probable_cause": "Base de données offline alors que la charge applicative reste nominale : probable problème de connectivité, d'épuisement du pool de connexions, ou d'absence de bascule HA automatique.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Déployer la base de données en mode HA avec bascule automatique",
+          "rationale": "Outages non corrélés à la charge — fragilité d'infrastructure, pas de capacité",
+          "expected_impact": "Réduire l'indisponibilité DB sous le seuil 99.9%"
+        },
+        {
+          "priority": "P2",
+          "action": "Ajouter du monitoring + alerting sur la saturation du pool de connexions",
+          "rationale": "L'épuisement du pool est la cause #1 de faux 'DB offline'",
+          "expected_impact": null
+        }
+      ]
+    },
+    {
+      "id": "INC-051",
+      "incident_class": "db_outage",
+      "severity": "medium",
+      "start": "2023-10-06T11:00:00Z",
+      "end": "2023-10-06T11:00:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "db_offline"
+      ],
+      "evidence": {
+        "cpu_usage_max": 58.0,
+        "memory_usage_max": 65.0,
+        "latency_ms_max": 136.0,
+        "disk_usage_max": 58.0,
+        "io_wait_max": 3.0,
+        "error_rate_max": 0.02,
+        "temperature_celsius_max": 63.0,
+        "power_consumption_watts_max": 239.0,
+        "active_connections_max": 50.0
+      },
+      "probable_cause": "Base de données offline alors que la charge applicative reste nominale : probable problème de connectivité, d'épuisement du pool de connexions, ou d'absence de bascule HA automatique.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Déployer la base de données en mode HA avec bascule automatique",
+          "rationale": "Outages non corrélés à la charge — fragilité d'infrastructure, pas de capacité",
+          "expected_impact": "Réduire l'indisponibilité DB sous le seuil 99.9%"
+        },
+        {
+          "priority": "P2",
+          "action": "Ajouter du monitoring + alerting sur la saturation du pool de connexions",
+          "rationale": "L'épuisement du pool est la cause #1 de faux 'DB offline'",
+          "expected_impact": null
+        }
+      ]
+    },
+    {
+      "id": "INC-047",
+      "incident_class": "db_outage",
+      "severity": "medium",
+      "start": "2023-10-06T00:30:00Z",
+      "end": "2023-10-06T00:30:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "db_offline"
+      ],
+      "evidence": {
+        "cpu_usage_max": 62.0,
+        "memory_usage_max": 65.0,
+        "latency_ms_max": 128.0,
+        "disk_usage_max": 59.0,
+        "io_wait_max": 3.0,
+        "error_rate_max": 0.02,
+        "temperature_celsius_max": 58.0,
+        "power_consumption_watts_max": 251.0,
+        "active_connections_max": 48.0
+      },
+      "probable_cause": "Base de données offline alors que la charge applicative reste nominale : probable problème de connectivité, d'épuisement du pool de connexions, ou d'absence de bascule HA automatique.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Déployer la base de données en mode HA avec bascule automatique",
+          "rationale": "Outages non corrélés à la charge — fragilité d'infrastructure, pas de capacité",
+          "expected_impact": "Réduire l'indisponibilité DB sous le seuil 99.9%"
+        },
+        {
+          "priority": "P2",
+          "action": "Ajouter du monitoring + alerting sur la saturation du pool de connexions",
+          "rationale": "L'épuisement du pool est la cause #1 de faux 'DB offline'",
+          "expected_impact": null
+        }
+      ]
+    },
+    {
+      "id": "INC-045",
+      "incident_class": "db_outage",
+      "severity": "medium",
+      "start": "2023-10-05T17:30:00Z",
+      "end": "2023-10-05T17:30:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "db_offline"
+      ],
+      "evidence": {
+        "cpu_usage_max": 59.0,
+        "memory_usage_max": 62.0,
+        "latency_ms_max": 124.0,
+        "disk_usage_max": 58.0,
+        "io_wait_max": 3.0,
+        "error_rate_max": 0.02,
+        "temperature_celsius_max": 62.0,
+        "power_consumption_watts_max": 239.0,
+        "active_connections_max": 52.0
+      },
+      "probable_cause": "Base de données offline alors que la charge applicative reste nominale : probable problème de connectivité, d'épuisement du pool de connexions, ou d'absence de bascule HA automatique.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Déployer la base de données en mode HA avec bascule automatique",
+          "rationale": "Outages non corrélés à la charge — fragilité d'infrastructure, pas de capacité",
+          "expected_impact": "Réduire l'indisponibilité DB sous le seuil 99.9%"
+        },
+        {
+          "priority": "P2",
+          "action": "Ajouter du monitoring + alerting sur la saturation du pool de connexions",
+          "rationale": "L'épuisement du pool est la cause #1 de faux 'DB offline'",
+          "expected_impact": null
+        }
+      ]
+    },
+    {
+      "id": "INC-041",
+      "incident_class": "db_outage",
+      "severity": "medium",
+      "start": "2023-10-05T07:00:00Z",
+      "end": "2023-10-05T07:00:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "db_offline"
+      ],
+      "evidence": {
+        "cpu_usage_max": 61.0,
+        "memory_usage_max": 66.0,
+        "latency_ms_max": 118.0,
+        "disk_usage_max": 60.0,
+        "io_wait_max": 3.0,
+        "error_rate_max": 0.02,
+        "temperature_celsius_max": 63.0,
+        "power_consumption_watts_max": 248.0,
+        "active_connections_max": 52.0
+      },
+      "probable_cause": "Base de données offline alors que la charge applicative reste nominale : probable problème de connectivité, d'épuisement du pool de connexions, ou d'absence de bascule HA automatique.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Déployer la base de données en mode HA avec bascule automatique",
+          "rationale": "Outages non corrélés à la charge — fragilité d'infrastructure, pas de capacité",
+          "expected_impact": "Réduire l'indisponibilité DB sous le seuil 99.9%"
+        },
+        {
+          "priority": "P2",
+          "action": "Ajouter du monitoring + alerting sur la saturation du pool de connexions",
+          "rationale": "L'épuisement du pool est la cause #1 de faux 'DB offline'",
+          "expected_impact": null
+        }
+      ]
+    },
+    {
+      "id": "INC-039",
+      "incident_class": "db_outage",
+      "severity": "medium",
+      "start": "2023-10-05T03:30:00Z",
+      "end": "2023-10-05T03:30:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "db_offline"
+      ],
+      "evidence": {
+        "cpu_usage_max": 62.0,
+        "memory_usage_max": 66.0,
+        "latency_ms_max": 137.0,
+        "disk_usage_max": 62.0,
+        "io_wait_max": 3.0,
+        "error_rate_max": 0.02,
+        "temperature_celsius_max": 58.0,
+        "power_consumption_watts_max": 251.0,
+        "active_connections_max": 50.0
+      },
+      "probable_cause": "Base de données offline alors que la charge applicative reste nominale : probable problème de connectivité, d'épuisement du pool de connexions, ou d'absence de bascule HA automatique.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Déployer la base de données en mode HA avec bascule automatique",
+          "rationale": "Outages non corrélés à la charge — fragilité d'infrastructure, pas de capacité",
+          "expected_impact": "Réduire l'indisponibilité DB sous le seuil 99.9%"
+        },
+        {
+          "priority": "P2",
+          "action": "Ajouter du monitoring + alerting sur la saturation du pool de connexions",
+          "rationale": "L'épuisement du pool est la cause #1 de faux 'DB offline'",
+          "expected_impact": null
+        }
+      ]
+    },
+    {
+      "id": "INC-037",
+      "incident_class": "db_outage",
+      "severity": "medium",
+      "start": "2023-10-05T00:00:00Z",
+      "end": "2023-10-05T00:00:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "db_offline"
+      ],
+      "evidence": {
+        "cpu_usage_max": 58.0,
+        "memory_usage_max": 63.0,
+        "latency_ms_max": 127.0,
+        "disk_usage_max": 62.0,
+        "io_wait_max": 3.0,
+        "error_rate_max": 0.02,
+        "temperature_celsius_max": 60.0,
+        "power_consumption_watts_max": 250.0,
+        "active_connections_max": 49.0
+      },
+      "probable_cause": "Base de données offline alors que la charge applicative reste nominale : probable problème de connectivité, d'épuisement du pool de connexions, ou d'absence de bascule HA automatique.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Déployer la base de données en mode HA avec bascule automatique",
+          "rationale": "Outages non corrélés à la charge — fragilité d'infrastructure, pas de capacité",
+          "expected_impact": "Réduire l'indisponibilité DB sous le seuil 99.9%"
+        },
+        {
+          "priority": "P2",
+          "action": "Ajouter du monitoring + alerting sur la saturation du pool de connexions",
+          "rationale": "L'épuisement du pool est la cause #1 de faux 'DB offline'",
+          "expected_impact": null
+        }
+      ]
+    },
+    {
+      "id": "INC-036",
+      "incident_class": "mixed",
+      "severity": "medium",
+      "start": "2023-10-04T22:30:00Z",
+      "end": "2023-10-04T22:30:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "cache_degraded"
+      ],
+      "evidence": {
+        "cpu_usage_max": 68.0,
+        "memory_usage_max": 73.0,
+        "latency_ms_max": 189.0,
+        "disk_usage_max": 73.0,
+        "io_wait_max": 5.0,
+        "error_rate_max": 0.05,
+        "temperature_celsius_max": 65.0,
+        "power_consumption_watts_max": 257.0,
+        "active_connections_max": 61.0
+      },
+      "probable_cause": "Combinaison de symptômes qui ne rentre pas dans un patron unique ; voir les règles déclenchées pour le détail.",
+      "recommendations": [
+        {
+          "priority": "P2",
+          "action": "Corréler manuellement les règles déclenchées avec les logs applicatifs",
+          "rationale": "Pattern hétérogène nécessitant une investigation contextuelle",
+          "expected_impact": null
+        }
+      ]
+    },
+    {
+      "id": "INC-034",
+      "incident_class": "db_outage",
+      "severity": "medium",
+      "start": "2023-10-04T17:00:00Z",
+      "end": "2023-10-04T17:00:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "db_offline"
+      ],
+      "evidence": {
+        "cpu_usage_max": 58.0,
+        "memory_usage_max": 62.0,
+        "latency_ms_max": 128.0,
+        "disk_usage_max": 60.0,
+        "io_wait_max": 3.0,
+        "error_rate_max": 0.02,
+        "temperature_celsius_max": 62.0,
+        "power_consumption_watts_max": 247.0,
+        "active_connections_max": 51.0
+      },
+      "probable_cause": "Base de données offline alors que la charge applicative reste nominale : probable problème de connectivité, d'épuisement du pool de connexions, ou d'absence de bascule HA automatique.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Déployer la base de données en mode HA avec bascule automatique",
+          "rationale": "Outages non corrélés à la charge — fragilité d'infrastructure, pas de capacité",
+          "expected_impact": "Réduire l'indisponibilité DB sous le seuil 99.9%"
+        },
+        {
+          "priority": "P2",
+          "action": "Ajouter du monitoring + alerting sur la saturation du pool de connexions",
+          "rationale": "L'épuisement du pool est la cause #1 de faux 'DB offline'",
+          "expected_impact": null
+        }
+      ]
+    },
+    {
+      "id": "INC-032",
+      "incident_class": "db_outage",
+      "severity": "medium",
+      "start": "2023-10-04T13:30:00Z",
+      "end": "2023-10-04T13:30:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "db_offline"
+      ],
+      "evidence": {
+        "cpu_usage_max": 58.0,
+        "memory_usage_max": 68.0,
+        "latency_ms_max": 113.0,
+        "disk_usage_max": 60.0,
+        "io_wait_max": 3.0,
+        "error_rate_max": 0.02,
+        "temperature_celsius_max": 57.0,
+        "power_consumption_watts_max": 257.0,
+        "active_connections_max": 49.0
+      },
+      "probable_cause": "Base de données offline alors que la charge applicative reste nominale : probable problème de connectivité, d'épuisement du pool de connexions, ou d'absence de bascule HA automatique.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Déployer la base de données en mode HA avec bascule automatique",
+          "rationale": "Outages non corrélés à la charge — fragilité d'infrastructure, pas de capacité",
+          "expected_impact": "Réduire l'indisponibilité DB sous le seuil 99.9%"
+        },
+        {
+          "priority": "P2",
+          "action": "Ajouter du monitoring + alerting sur la saturation du pool de connexions",
+          "rationale": "L'épuisement du pool est la cause #1 de faux 'DB offline'",
+          "expected_impact": null
+        }
+      ]
+    },
+    {
+      "id": "INC-030",
+      "incident_class": "mixed",
+      "severity": "medium",
+      "start": "2023-10-04T07:30:00Z",
+      "end": "2023-10-04T07:30:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "cache_degraded"
+      ],
+      "evidence": {
+        "cpu_usage_max": 71.0,
+        "memory_usage_max": 71.0,
+        "latency_ms_max": 187.0,
+        "disk_usage_max": 73.0,
+        "io_wait_max": 4.0,
+        "error_rate_max": 0.05,
+        "temperature_celsius_max": 68.0,
+        "power_consumption_watts_max": 273.0,
+        "active_connections_max": 61.0
+      },
+      "probable_cause": "Combinaison de symptômes qui ne rentre pas dans un patron unique ; voir les règles déclenchées pour le détail.",
+      "recommendations": [
+        {
+          "priority": "P2",
+          "action": "Corréler manuellement les règles déclenchées avec les logs applicatifs",
+          "rationale": "Pattern hétérogène nécessitant une investigation contextuelle",
+          "expected_impact": null
+        }
+      ]
+    },
+    {
+      "id": "INC-029",
+      "incident_class": "db_outage",
+      "severity": "medium",
+      "start": "2023-10-04T06:30:00Z",
+      "end": "2023-10-04T06:30:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "db_offline"
+      ],
+      "evidence": {
+        "cpu_usage_max": 59.0,
+        "memory_usage_max": 67.0,
+        "latency_ms_max": 121.0,
+        "disk_usage_max": 57.0,
+        "io_wait_max": 3.0,
+        "error_rate_max": 0.02,
+        "temperature_celsius_max": 60.0,
+        "power_consumption_watts_max": 249.0,
+        "active_connections_max": 48.0
+      },
+      "probable_cause": "Base de données offline alors que la charge applicative reste nominale : probable problème de connectivité, d'épuisement du pool de connexions, ou d'absence de bascule HA automatique.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Déployer la base de données en mode HA avec bascule automatique",
+          "rationale": "Outages non corrélés à la charge — fragilité d'infrastructure, pas de capacité",
+          "expected_impact": "Réduire l'indisponibilité DB sous le seuil 99.9%"
+        },
+        {
+          "priority": "P2",
+          "action": "Ajouter du monitoring + alerting sur la saturation du pool de connexions",
+          "rationale": "L'épuisement du pool est la cause #1 de faux 'DB offline'",
+          "expected_impact": null
+        }
+      ]
+    },
+    {
+      "id": "INC-027",
+      "incident_class": "db_outage",
+      "severity": "medium",
+      "start": "2023-10-04T03:00:00Z",
+      "end": "2023-10-04T03:00:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "db_offline"
+      ],
+      "evidence": {
+        "cpu_usage_max": 58.0,
+        "memory_usage_max": 63.0,
+        "latency_ms_max": 124.0,
+        "disk_usage_max": 58.0,
+        "io_wait_max": 3.0,
+        "error_rate_max": 0.02,
+        "temperature_celsius_max": 62.0,
+        "power_consumption_watts_max": 251.0,
+        "active_connections_max": 52.0
+      },
+      "probable_cause": "Base de données offline alors que la charge applicative reste nominale : probable problème de connectivité, d'épuisement du pool de connexions, ou d'absence de bascule HA automatique.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Déployer la base de données en mode HA avec bascule automatique",
+          "rationale": "Outages non corrélés à la charge — fragilité d'infrastructure, pas de capacité",
+          "expected_impact": "Réduire l'indisponibilité DB sous le seuil 99.9%"
+        },
+        {
+          "priority": "P2",
+          "action": "Ajouter du monitoring + alerting sur la saturation du pool de connexions",
+          "rationale": "L'épuisement du pool est la cause #1 de faux 'DB offline'",
+          "expected_impact": null
+        }
+      ]
+    },
+    {
+      "id": "INC-025",
+      "incident_class": "db_outage",
+      "severity": "medium",
+      "start": "2023-10-03T20:00:00Z",
+      "end": "2023-10-03T20:00:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "db_offline"
+      ],
+      "evidence": {
+        "cpu_usage_max": 62.0,
+        "memory_usage_max": 67.0,
+        "latency_ms_max": 125.0,
+        "disk_usage_max": 59.0,
+        "io_wait_max": 3.0,
+        "error_rate_max": 0.02,
+        "temperature_celsius_max": 62.0,
+        "power_consumption_watts_max": 238.0,
+        "active_connections_max": 50.0
+      },
+      "probable_cause": "Base de données offline alors que la charge applicative reste nominale : probable problème de connectivité, d'épuisement du pool de connexions, ou d'absence de bascule HA automatique.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Déployer la base de données en mode HA avec bascule automatique",
+          "rationale": "Outages non corrélés à la charge — fragilité d'infrastructure, pas de capacité",
+          "expected_impact": "Réduire l'indisponibilité DB sous le seuil 99.9%"
+        },
+        {
+          "priority": "P2",
+          "action": "Ajouter du monitoring + alerting sur la saturation du pool de connexions",
+          "rationale": "L'épuisement du pool est la cause #1 de faux 'DB offline'",
+          "expected_impact": null
+        }
+      ]
+    },
+    {
+      "id": "INC-023",
+      "incident_class": "mixed",
+      "severity": "medium",
+      "start": "2023-10-03T16:30:00Z",
+      "end": "2023-10-03T16:30:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "cache_degraded"
+      ],
+      "evidence": {
+        "cpu_usage_max": 70.0,
+        "memory_usage_max": 70.0,
+        "latency_ms_max": 205.0,
+        "disk_usage_max": 68.0,
+        "io_wait_max": 6.0,
+        "error_rate_max": 0.05,
+        "temperature_celsius_max": 64.0,
+        "power_consumption_watts_max": 263.0,
+        "active_connections_max": 61.0
+      },
+      "probable_cause": "Combinaison de symptômes qui ne rentre pas dans un patron unique ; voir les règles déclenchées pour le détail.",
+      "recommendations": [
+        {
+          "priority": "P2",
+          "action": "Corréler manuellement les règles déclenchées avec les logs applicatifs",
+          "rationale": "Pattern hétérogène nécessitant une investigation contextuelle",
+          "expected_impact": null
+        }
+      ]
+    },
+    {
+      "id": "INC-021",
+      "incident_class": "db_outage",
+      "severity": "medium",
+      "start": "2023-10-03T13:00:00Z",
+      "end": "2023-10-03T13:00:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "db_offline"
+      ],
+      "evidence": {
+        "cpu_usage_max": 61.0,
+        "memory_usage_max": 68.0,
+        "latency_ms_max": 120.0,
+        "disk_usage_max": 61.0,
+        "io_wait_max": 3.0,
+        "error_rate_max": 0.02,
+        "temperature_celsius_max": 57.0,
+        "power_consumption_watts_max": 250.0,
+        "active_connections_max": 50.0
+      },
+      "probable_cause": "Base de données offline alors que la charge applicative reste nominale : probable problème de connectivité, d'épuisement du pool de connexions, ou d'absence de bascule HA automatique.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Déployer la base de données en mode HA avec bascule automatique",
+          "rationale": "Outages non corrélés à la charge — fragilité d'infrastructure, pas de capacité",
+          "expected_impact": "Réduire l'indisponibilité DB sous le seuil 99.9%"
+        },
+        {
+          "priority": "P2",
+          "action": "Ajouter du monitoring + alerting sur la saturation du pool de connexions",
+          "rationale": "L'épuisement du pool est la cause #1 de faux 'DB offline'",
+          "expected_impact": null
+        }
+      ]
+    },
+    {
+      "id": "INC-019",
+      "incident_class": "db_outage",
+      "severity": "medium",
+      "start": "2023-10-03T06:00:00Z",
+      "end": "2023-10-03T06:00:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "db_offline"
+      ],
+      "evidence": {
+        "cpu_usage_max": 61.0,
+        "memory_usage_max": 63.0,
+        "latency_ms_max": 122.0,
+        "disk_usage_max": 59.0,
+        "io_wait_max": 3.0,
+        "error_rate_max": 0.02,
+        "temperature_celsius_max": 60.0,
+        "power_consumption_watts_max": 242.0,
+        "active_connections_max": 51.0
+      },
+      "probable_cause": "Base de données offline alors que la charge applicative reste nominale : probable problème de connectivité, d'épuisement du pool de connexions, ou d'absence de bascule HA automatique.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Déployer la base de données en mode HA avec bascule automatique",
+          "rationale": "Outages non corrélés à la charge — fragilité d'infrastructure, pas de capacité",
+          "expected_impact": "Réduire l'indisponibilité DB sous le seuil 99.9%"
+        },
+        {
+          "priority": "P2",
+          "action": "Ajouter du monitoring + alerting sur la saturation du pool de connexions",
+          "rationale": "L'épuisement du pool est la cause #1 de faux 'DB offline'",
+          "expected_impact": null
+        }
+      ]
+    },
+    {
+      "id": "INC-017",
+      "incident_class": "db_outage",
+      "severity": "medium",
+      "start": "2023-10-03T02:30:00Z",
+      "end": "2023-10-03T02:30:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "db_offline"
+      ],
+      "evidence": {
+        "cpu_usage_max": 59.0,
+        "memory_usage_max": 62.0,
+        "latency_ms_max": 117.0,
+        "disk_usage_max": 61.0,
+        "io_wait_max": 3.0,
+        "error_rate_max": 0.02,
+        "temperature_celsius_max": 60.0,
+        "power_consumption_watts_max": 241.0,
+        "active_connections_max": 49.0
+      },
+      "probable_cause": "Base de données offline alors que la charge applicative reste nominale : probable problème de connectivité, d'épuisement du pool de connexions, ou d'absence de bascule HA automatique.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Déployer la base de données en mode HA avec bascule automatique",
+          "rationale": "Outages non corrélés à la charge — fragilité d'infrastructure, pas de capacité",
+          "expected_impact": "Réduire l'indisponibilité DB sous le seuil 99.9%"
+        },
+        {
+          "priority": "P2",
+          "action": "Ajouter du monitoring + alerting sur la saturation du pool de connexions",
+          "rationale": "L'épuisement du pool est la cause #1 de faux 'DB offline'",
+          "expected_impact": null
+        }
+      ]
+    },
+    {
+      "id": "INC-016",
+      "incident_class": "mixed",
+      "severity": "medium",
+      "start": "2023-10-03T01:30:00Z",
+      "end": "2023-10-03T01:30:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "cache_degraded"
+      ],
+      "evidence": {
+        "cpu_usage_max": 73.0,
+        "memory_usage_max": 68.0,
+        "latency_ms_max": 213.0,
+        "disk_usage_max": 70.0,
+        "io_wait_max": 6.0,
+        "error_rate_max": 0.05,
+        "temperature_celsius_max": 66.0,
+        "power_consumption_watts_max": 275.0,
+        "active_connections_max": 61.0
+      },
+      "probable_cause": "Combinaison de symptômes qui ne rentre pas dans un patron unique ; voir les règles déclenchées pour le détail.",
+      "recommendations": [
+        {
+          "priority": "P2",
+          "action": "Corréler manuellement les règles déclenchées avec les logs applicatifs",
+          "rationale": "Pattern hétérogène nécessitant une investigation contextuelle",
+          "expected_impact": null
+        }
+      ]
+    },
+    {
+      "id": "INC-014",
+      "incident_class": "db_outage",
+      "severity": "medium",
+      "start": "2023-10-02T19:30:00Z",
+      "end": "2023-10-02T19:30:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "db_offline"
+      ],
+      "evidence": {
+        "cpu_usage_max": 62.0,
+        "memory_usage_max": 62.0,
+        "latency_ms_max": 126.0,
+        "disk_usage_max": 58.0,
+        "io_wait_max": 3.0,
+        "error_rate_max": 0.02,
+        "temperature_celsius_max": 60.0,
+        "power_consumption_watts_max": 247.0,
+        "active_connections_max": 51.0
+      },
+      "probable_cause": "Base de données offline alors que la charge applicative reste nominale : probable problème de connectivité, d'épuisement du pool de connexions, ou d'absence de bascule HA automatique.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Déployer la base de données en mode HA avec bascule automatique",
+          "rationale": "Outages non corrélés à la charge — fragilité d'infrastructure, pas de capacité",
+          "expected_impact": "Réduire l'indisponibilité DB sous le seuil 99.9%"
+        },
+        {
+          "priority": "P2",
+          "action": "Ajouter du monitoring + alerting sur la saturation du pool de connexions",
+          "rationale": "L'épuisement du pool est la cause #1 de faux 'DB offline'",
+          "expected_impact": null
+        }
+      ]
+    },
+    {
+      "id": "INC-012",
+      "incident_class": "db_outage",
+      "severity": "medium",
+      "start": "2023-10-02T16:00:00Z",
+      "end": "2023-10-02T16:00:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "db_offline"
+      ],
+      "evidence": {
+        "cpu_usage_max": 57.0,
+        "memory_usage_max": 63.0,
+        "latency_ms_max": 134.0,
+        "disk_usage_max": 60.0,
+        "io_wait_max": 3.0,
+        "error_rate_max": 0.02,
+        "temperature_celsius_max": 60.0,
+        "power_consumption_watts_max": 248.0,
+        "active_connections_max": 50.0
+      },
+      "probable_cause": "Base de données offline alors que la charge applicative reste nominale : probable problème de connectivité, d'épuisement du pool de connexions, ou d'absence de bascule HA automatique.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Déployer la base de données en mode HA avec bascule automatique",
+          "rationale": "Outages non corrélés à la charge — fragilité d'infrastructure, pas de capacité",
+          "expected_impact": "Réduire l'indisponibilité DB sous le seuil 99.9%"
+        },
+        {
+          "priority": "P2",
+          "action": "Ajouter du monitoring + alerting sur la saturation du pool de connexions",
+          "rationale": "L'épuisement du pool est la cause #1 de faux 'DB offline'",
+          "expected_impact": null
+        }
+      ]
+    },
+    {
+      "id": "INC-010",
+      "incident_class": "mixed",
+      "severity": "medium",
+      "start": "2023-10-02T10:30:00Z",
+      "end": "2023-10-02T10:30:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "cache_degraded"
+      ],
+      "evidence": {
+        "cpu_usage_max": 67.0,
+        "memory_usage_max": 67.0,
+        "latency_ms_max": 208.0,
+        "disk_usage_max": 69.0,
+        "io_wait_max": 5.0,
+        "error_rate_max": 0.05,
+        "temperature_celsius_max": 67.0,
+        "power_consumption_watts_max": 279.0,
+        "active_connections_max": 59.0
+      },
+      "probable_cause": "Combinaison de symptômes qui ne rentre pas dans un patron unique ; voir les règles déclenchées pour le détail.",
+      "recommendations": [
+        {
+          "priority": "P2",
+          "action": "Corréler manuellement les règles déclenchées avec les logs applicatifs",
+          "rationale": "Pattern hétérogène nécessitant une investigation contextuelle",
+          "expected_impact": null
+        }
+      ]
+    },
+    {
+      "id": "INC-009",
+      "incident_class": "db_outage",
+      "severity": "medium",
+      "start": "2023-10-02T09:00:00Z",
+      "end": "2023-10-02T09:00:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "db_offline"
+      ],
+      "evidence": {
+        "cpu_usage_max": 61.0,
+        "memory_usage_max": 66.0,
+        "latency_ms_max": 120.0,
+        "disk_usage_max": 62.0,
+        "io_wait_max": 3.0,
+        "error_rate_max": 0.02,
+        "temperature_celsius_max": 60.0,
+        "power_consumption_watts_max": 254.0,
+        "active_connections_max": 52.0
+      },
+      "probable_cause": "Base de données offline alors que la charge applicative reste nominale : probable problème de connectivité, d'épuisement du pool de connexions, ou d'absence de bascule HA automatique.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Déployer la base de données en mode HA avec bascule automatique",
+          "rationale": "Outages non corrélés à la charge — fragilité d'infrastructure, pas de capacité",
+          "expected_impact": "Réduire l'indisponibilité DB sous le seuil 99.9%"
+        },
+        {
+          "priority": "P2",
+          "action": "Ajouter du monitoring + alerting sur la saturation du pool de connexions",
+          "rationale": "L'épuisement du pool est la cause #1 de faux 'DB offline'",
+          "expected_impact": null
+        }
+      ]
+    },
+    {
+      "id": "INC-007",
+      "incident_class": "db_outage",
+      "severity": "medium",
+      "start": "2023-10-02T05:30:00Z",
+      "end": "2023-10-02T05:30:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "db_offline"
+      ],
+      "evidence": {
+        "cpu_usage_max": 60.0,
+        "memory_usage_max": 65.0,
+        "latency_ms_max": 114.0,
+        "disk_usage_max": 58.0,
+        "io_wait_max": 3.0,
+        "error_rate_max": 0.02,
+        "temperature_celsius_max": 58.0,
+        "power_consumption_watts_max": 247.0,
+        "active_connections_max": 49.0
+      },
+      "probable_cause": "Base de données offline alors que la charge applicative reste nominale : probable problème de connectivité, d'épuisement du pool de connexions, ou d'absence de bascule HA automatique.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Déployer la base de données en mode HA avec bascule automatique",
+          "rationale": "Outages non corrélés à la charge — fragilité d'infrastructure, pas de capacité",
+          "expected_impact": "Réduire l'indisponibilité DB sous le seuil 99.9%"
+        },
+        {
+          "priority": "P2",
+          "action": "Ajouter du monitoring + alerting sur la saturation du pool de connexions",
+          "rationale": "L'épuisement du pool est la cause #1 de faux 'DB offline'",
+          "expected_impact": null
+        }
+      ]
+    },
+    {
+      "id": "INC-005",
+      "incident_class": "db_outage",
+      "severity": "medium",
+      "start": "2023-10-02T02:00:00Z",
+      "end": "2023-10-02T02:00:00Z",
+      "duration_minutes": 30,
+      "slot_count": 1,
+      "triggered_rules": [
+        "db_offline"
+      ],
+      "evidence": {
+        "cpu_usage_max": 62.0,
+        "memory_usage_max": 63.0,
+        "latency_ms_max": 122.0,
+        "disk_usage_max": 59.0,
+        "io_wait_max": 3.0,
+        "error_rate_max": 0.02,
+        "temperature_celsius_max": 58.0,
+        "power_consumption_watts_max": 254.0,
+        "active_connections_max": 48.0
+      },
+      "probable_cause": "Base de données offline alors que la charge applicative reste nominale : probable problème de connectivité, d'épuisement du pool de connexions, ou d'absence de bascule HA automatique.",
+      "recommendations": [
+        {
+          "priority": "P1",
+          "action": "Déployer la base de données en mode HA avec bascule automatique",
+          "rationale": "Outages non corrélés à la charge — fragilité d'infrastructure, pas de capacité",
+          "expected_impact": "Réduire l'indisponibilité DB sous le seuil 99.9%"
+        },
+        {
+          "priority": "P2",
+          "action": "Ajouter du monitoring + alerting sur la saturation du pool de connexions",
+          "rationale": "L'épuisement du pool est la cause #1 de faux 'DB offline'",
+          "expected_impact": null
+        }
+      ]
+    }
+  ],
+  "global_recommendations": [
+    {
+      "priority": "P1",
+      "action": "Implementer une stratégie d'autoscaling pour les ressources CPU et mémoire",
+      "rationale": "Les métriques de charge moyenne, p95 et max sont élevées pour les ressources CPU et mémoire. Les incidents critiques sont liés à des surcharges de ces ressources, ce qui indique que l'infrastructure actuelle ne peut pas gérer correctement la charge.",
+      "expected_impact": "Réduire la latence p95 de 344.95 ms à ~180 ms"
+    },
+    {
+      "priority": "P1",
+      "action": "Mettre en place une stratégie d'observabilité pour les disques et le réseau",
+      "rationale": "Les métriques de charge moyenne, p95 et max sont élevées pour les disques et le réseau. Les incidents critiques sont liés à des problèmes de charge sur ces ressources, ce qui indique que l'infrastructure actuelle ne peut pas gérer correctement la charge.",
+      "expected_impact": "Réduire la latence p95 de 344.95 ms à ~180 ms"
+    },
+    {
+      "priority": "P2",
+      "action": "Mettre en place des stratégies d'HA pour les services API Gateway et Database",
+      "rationale": "Les services API Gateway et Database ont une disponibilité inférieure à 90%. Les incidents critiques sont liés à des dégradations de ces services, ce qui indique que l'infrastructure actuelle ne peut pas gérer correctement la charge.",
+      "expected_impact": "Augmenter la disponibilité des services API Gateway et Database"
+    },
+    {
+      "priority": "P3",
+      "action": "Mettre en place une stratégie de monitoring pour les températures et la consommation d'énergie",
+      "rationale": "Les métriques de température et de consommation d'énergie sont élevées. Les incidents critiques ne sont pas liés à des problèmes de charge, ce qui indique que l'infrastructure actuelle peut gérer correctement la charge mais qu'il y a un risque pour les composants physiques.",
+      "expected_impact": "Réduire la température moyenne de 63.002 °C à ~45 °C et réduire la consommation d'énergie moyenne de 263.982 Watts à ~180 Watts"
+    }
+  ]
+}
